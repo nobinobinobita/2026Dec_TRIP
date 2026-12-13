@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>2026 日本冬日自駕行程手冊 v6.3.6｜東京・輕井澤・越後湯澤</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-sub: #475569;
+    --text-muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --warn: #b91c1c;
+    --warn-light: #fef2f2;
+    --gold: #b45309;
+    --gold-light: #fffbeb;
+    --purple: #6d28d9;
+    --purple-light: #f5f3ff;
+    --drive-bg: #eef2ff;
+    --drive-border: #c7d2fe;
+    --drive-text: #1e3a8a;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --base-font: 16px;
+  }
+
+  /* 長輩模式高對比護眼配色 */
+  body.elder-mode {
+    --bg: #fdfbf7;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-sub: #1e293b;
+    --text-muted: #334155;
+    --primary: #0369a1;
+    --primary-light: #e0f2fe;
+    --accent: #047857;
+    --accent-light: #d1fae5;
+    --border: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: var(--base-font); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0 0 110px 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.55;
+  }
+
+  /* 頂部固定導覽列 */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 840px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .app-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* 字體大小選擇器 */
+  .font-sizer {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .font-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .font-btn.active {
+    background: var(--text-main);
+    color: #fff;
+  }
+
+  .mode-switch {
+    display: flex;
+    background: #e2e8f0;
+    border-radius: 999px;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  body.elder-mode .mode-btn.active {
+    background: var(--accent);
+  }
+
+  /* 主分頁切換 Tabs */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 840px;
+    margin: 8px auto 0 auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-sub);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--text-main);
+    color: #fff;
+    border-color: var(--text-main);
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 12px 14px;
+  }
+
+  /* 1. 下一站動態提示條 (Next Up Banner) */
+  .next-up-banner {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  body.elder-mode .next-up-banner {
+    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  }
+  .next-up-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    opacity: 0.95;
+    font-weight: 800;
+  }
+  .next-up-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+  }
+  .next-up-drive {
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .next-up-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+  .mini-pill-btn {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* 2. 泊車計時倒數器 & 搜尋欄工具列 */
+  .utility-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .search-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    outline: none;
+    background: #f8fafc;
+  }
+  .search-input:focus { border-color: var(--primary); background: #fff; }
+  .clear-btn {
+    border: none;
+    background: #e2e8f0;
+    color: var(--text-sub);
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* 標籤快速篩選 Chips */
+  .filter-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .filter-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text-sub);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* 泊車計時面板 */
+  .parking-timer-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .timer-status {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .timer-status.urgent {
+    color: var(--warn);
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  .timer-controls {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .t-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .t-btn.start { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+  .t-btn.stop { background: var(--warn-light); color: var(--warn); border-color: var(--warn); }
+
+  /* 日期選擇條 */
+  .day-selector {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+  .day-selector::-webkit-scrollbar { display: none; }
+  .day-pill {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text-sub);
+    white-space: nowrap;
+    cursor: pointer;
+    text-align: center;
+  }
+  .day-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  body.elder-mode .day-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* 每日大卡片 */
+  .day-section {
+    margin-bottom: 24px;
+  }
+  .day-header-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  body.elder-mode .day-header-card {
+    border-left-color: var(--accent);
+  }
+  .day-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .day-main-title {
+    font-size: 1.18rem;
+    font-weight: 900;
+    margin: 0;
+  }
+  .hotel-strip {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .speak-day-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  /* 活動卡片 (高顯眼時間 + 外顯車程時間 + 可折疊) */
+  .act-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+  .act-card.completed {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    opacity: 0.82;
+  }
+  .act-card.completed .act-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .act-top-bar {
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .done-checkbox {
+    width: 25px;
+    height: 25px;
+    margin-top: 3px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .act-summary {
+    flex: 1;
+    min-width: 0;
+  }
+  .act-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  /* 超級明顯的時間徽章 */
+  .time-pill {
+    background: #0f172a;
+    color: #fde047;
+    font-size: 0.96rem;
+    font-weight: 900;
+    padding: 4px 11px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .elder-time { display: none; }
+  body.elder-mode .normal-time { display: none; }
+  body.elder-mode .elder-time {
+    display: inline-flex;
+    background: #065f46;
+    color: #fef08a;
+    font-size: 1.02rem;
+  }
+
+  .tag-pill {
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .tag-comfort { background: #dcfce7; color: #166534; }
+  .tag-shop { background: #fef3c7; color: #92400e; }
+  .tag-ichiban { background: #f3e8ff; color: #6b21a8; }
+  .tag-booked { background: #fee2e2; color: #991b1b; }
+
+  .act-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--text-main);
+    margin: 0 0 4px 0;
+  }
+  .act-brief {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin: 0;
+  }
+  .collapse-arrow {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 4px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* 外顯：去下一個景點要揸幾耐車（永不折疊，直接顯示喺卡片底部連接下一站） */
+  .drive-next-connector {
+    margin: 0 0 12px 16px;
+    padding: 8px 13px;
+    background: var(--drive-bg);
+    border: 1.5px solid var(--drive-border);
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--drive-text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 4px rgba(30, 58, 138, 0.06);
+  }
+  body.elder-mode .drive-next-connector {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    border-left-color: var(--accent);
+    color: #064e3b;
+  }
+
+  /* 活動展開內容 */
+  .act-body {
+    padding: 0 14px 14px 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .act-card.collapsed .act-body {
+    display: none;
+  }
+
+  /* 備案切換按鈕 */
+  .choice-switch-bar {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--gold-light);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .choice-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .switch-choice-btn {
+    border: 1px solid var(--gold);
+    background: #fff;
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .choice-pane.hidden { display: none; }
+
+  /* 長輩安心提示塊 */
+  .elder-comfort-box {
+    margin-top: 10px;
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #064e3b;
+  }
+
+  /* 逛街亮點專屬標籤區 */
+  .shopping-spot-box {
+    margin-top: 10px;
+    background: var(--purple-light);
+    border: 1px solid #ddd6fe;
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .shopping-spot-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 5px;
+  }
+  .spot-item {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    line-height: 1.45;
+  }
+  .spot-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 4px;
+    color: #fff;
+  }
+  .b-ichiban { background: #7c3aed; }
+  .b-donki { background: #d97706; }
+  .b-stationery { background: #0284c7; }
+  .b-toy { background: #db2777; }
+
+  /* 技術細節折疊欄 (長輩模式僅隱藏車機代碼、停車場收費與計時器，保留飲食、景點及路線選擇) */
+  body.elder-mode .tech-only { display: none !important; }
+
+  /* 長輩每日路線與三餐總覽卡片 */
+  .day-elder-overview {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fefce8;
+    border: 1.5px solid #fde047;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    color: #713f12;
+    line-height: 1.55;
+  }
+  body.elder-mode .day-elder-overview {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #064e3b;
+    font-size: 1rem;
+  }
+
+  /* 活動內清晰餐飲與景點詳情塊（完整版與長輩版皆可見，長輩版更突出） */
+  .food-spot-grid {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .food-box {
+    background: #fff7ed;
+    border-left: 4px solid #ea580c;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #7c2d12;
+    line-height: 1.5;
+  }
+  .spot-detail-box {
+    background: #f0f9ff;
+    border-left: 4px solid #0284c7;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #0c4a6e;
+    line-height: 1.5;
+  }
+  body.elder-mode .food-box,
+  body.elder-mode .spot-detail-box,
+  body.elder-mode .elder-comfort-box {
+    font-size: 0.98rem;
+    padding: 10px 13px;
+  }
+
+  /* 備案切換區塊在長輩版同樣顯示並放大易按 */
+  body.elder-mode .choice-switch-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  body.elder-mode .switch-choice-btn {
+    padding: 8px 12px;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+  details.tech-drawer {
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    overflow: hidden;
+  }
+  details.tech-drawer summary {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.tech-drawer summary::-webkit-details-marker { display: none; }
+  .drawer-content {
+    padding: 9px 11px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.84rem;
+  }
+  .info-line { margin-bottom: 5px; }
+  .action-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+  }
+  .act-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+  .act-link-btn.map { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .act-link-btn.copy { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
+
+  /* 憑證與雪地清單專區 */
+  .voucher-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .warn-box {
+    background: var(--warn-light);
+    border: 1.5px solid #fecaca;
+    color: #991b1b;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+
+  /* 日文溝通卡專區 */
+  .jp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .jp-card.highlight {
+    border: 2px solid var(--primary);
+    background: #f8faff;
+  }
+  .jp-cat {
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .jp-zh {
+    font-size: 0.96rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .jp-text {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #0f172a;
+    background: #f1f5f9;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    line-height: 1.5;
+  }
+  .jp-kana {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .staff-reply-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .reply-box {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    background: #fff;
+    text-align: center;
+  }
+  .reply-box.yes { border-color: #86efac; background: #f0fdf4; }
+  .reply-box.no { border-color: #fca5a5; background: #fef2f2; }
+
+  /* 底部懸浮緊急卡按鈕 */
+  .sos-fab {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: 808px;
+    margin: 0 auto;
+    z-index: 99;
+    display: flex;
+    gap: 8px;
+  }
+  .sos-btn {
+    flex: 1;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* 全螢幕 Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 999;
+    padding: 16px;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: #e2e8f0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .big-jp-display {
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.6;
+    color: #000;
+    margin: 14px 0;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+  }
+
+  /* Toast 提示 */
+  .toast {
+    position: fixed;
+    top: 122px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .toast.show { opacity: 1; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">已複製</div>
+
+<!-- 頂部固定列 -->
+<header class="top-header">
+  <div class="header-row">
+    <div class="app-title">❄️ 2026 日本冬日自駕手冊</div>
+    <div class="header-controls">
+      <!-- 字體大小選擇器 -->
+      <div class="font-sizer" title="調整字體大小">
+        <button class="font-btn" id="fs_15" style="font-size:0.75rem;" onclick="setFontSize(15, this)">A-</button>
+        <button class="font-btn active" id="fs_17" style="font-size:0.85rem;" onclick="setFontSize(17, this)">標準</button>
+        <button class="font-btn" id="fs_20" style="font-size:0.95rem;" onclick="setFontSize(20, this)">A+</button>
+        <button class="font-btn" id="fs_23" style="font-size:1.05rem;" onclick="setFontSize(23, this)">超大</button>
+      </div>
+      <!-- 完整版 / 長輩版 -->
+      <div class="mode-switch">
+        <button class="mode-btn active" id="btnNormal" onclick="setMode('normal')">🚗 完整版</button>
+        <button class="mode-btn" id="btnElder" onclick="setMode('elder')">👴 長輩版</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="tab-btn active" id="tabBtn_itinerary" onclick="switchTab('itinerary', this)">📅 每日行程</button>
+    <button class="tab-btn" id="tabBtn_shopping" onclick="switchTab('shopping', this)">🎯 逛街・一番賞・Donki</button>
+    <button class="tab-btn" id="tabBtn_jp" onclick="switchTab('jp', this)">🇯🇵 日文溝通＋發聲</button>
+    <button class="tab-btn" id="tabBtn_vouchers" onclick="switchTab('vouchers', this)">🎫 憑證・酒店・雪地清單</button>
+  </nav>
+  <!-- 置頂 Day 1-8 快速切換列（隨時一點即跳，不用往下滑） -->
+  <div class="day-selector" id="topDaySelector" style="max-width:840px; margin:7px auto 0 auto; padding-bottom:0;">
+    <button class="day-pill active" id="dp_all" onclick="selectDayFromTop('all', this)">📋 8日總覽<br><span style="font-size:0.7rem;font-weight:700;">精簡簡介</span></button>
+    <button class="day-pill" id="dp_day1" onclick="selectDayFromTop('day1', this)">D1 12/21<br><span style="font-size:0.7rem;font-weight:700;">日本橋・銀座</span></button>
+    <button class="day-pill" id="dp_day2" onclick="selectDayFromTop('day2', this)">D2 12/22<br><span style="font-size:0.7rem;font-weight:700;">葛西・晴空塔</span></button>
+    <button class="day-pill" id="dp_day3" onclick="selectDayFromTop('day3', this)">D3 12/23<br><span style="font-size:0.7rem;font-weight:700;">高崎・輕井澤</span></button>
+    <button class="day-pill" id="dp_day4" onclick="selectDayFromTop('day4', this)">D4 12/24<br><span style="font-size:0.7rem;font-weight:700;">越後湯澤</span></button>
+    <button class="day-pill" id="dp_day5" onclick="selectDayFromTop('day5', this)">D5 12/25<br><span style="font-size:0.7rem;font-weight:700;">返西新宿</span></button>
+    <button class="day-pill" id="dp_day6" onclick="selectDayFromTop('day6', this)">D6 12/26<br><span style="font-size:0.7rem;font-weight:700;">伊東屋・蟹宴</span></button>
+    <button class="day-pill" id="dp_day7" onclick="selectDayFromTop('day7', this)">D7 12/27<br><span style="font-size:0.7rem;font-weight:700;">有明・東雲</span></button>
+    <button class="day-pill" id="dp_day8" onclick="selectDayFromTop('day8', this)">D8 12/28<br><span style="font-size:0.7rem;font-weight:700;">成田返港</span></button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 1. 下一站動態提示卡 (Next Up Banner) -->
+  <div class="next-up-banner" id="nextUpBanner">
+    <div class="next-up-top">
+      <span>👉 下一站（自動追蹤未完成行程）</span>
+      <span id="progressCounter">進度：0 / 28</span>
+    </div>
+    <div class="next-up-title" id="nextUpTitle">載入中...</div>
+    <div class="next-up-drive" id="nextUpDrive"></div>
+    <div class="next-up-actions" id="nextUpActions"></div>
+  </div>
+
+  <!-- 2. 搜尋 + 篩選 + 泊車計時倒數工具列 -->
+  <div class="utility-bar tech-only">
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 速查：預約號 / 一番賞 / Donki / 文具 / 蟹 / 免費..." oninput="filterCards()">
+      <button class="clear-btn" onclick="clearSearch()">清除</button>
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" onclick="setTagFilter('all', this)">全部行程</button>
+      <button class="chip" onclick="setTagFilter('comfort', this)">💺 長輩無障礙／足湯休息</button>
+      <button class="chip" onclick="setTagFilter('ichiban', this)">🎯 一番賞／玩具</button>
+      <button class="chip" onclick="setTagFilter('donki', this)">🐧 Donki 驚安殿堂</button>
+      <button class="chip" onclick="setTagFilter('stationery', this)">✒️ 精品文具</button>
+      <button class="chip" onclick="setTagFilter('booked', this)">🎫 已預約必去</button>
+    </div>
+    <!-- 泊車計時器 -->
+    <div class="parking-timer-box">
+      <div class="timer-status" id="timerDisplay">⏱️ 泊車計時：未啟動</div>
+      <div class="timer-controls">
+        <button class="t-btn start" onclick="startParkingTimer(60)">+1小時</button>
+        <button class="t-btn start" onclick="startParkingTimer(120)">+2小時</button>
+        <button class="t-btn start" onclick="startParkingTimer(180)">+3小時</button>
+        <button class="t-btn start" onclick="startParkingTimer(240)">+4小時</button>
+        <button class="t-btn" onclick="setCustomTimer()">自訂時間</button>
+        <button class="t-btn stop" onclick="stopParkingTimer()">重設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 1: 每日行程 ================= -->
+  <div id="tab-itinerary" class="tab-panel active">
+
+
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;" class="tech-only">
+      <span style="font-size:0.8rem; color:var(--text-muted);">💡 勾選左方「✅」即自動收折已完成景點</span>
+      <button class="t-btn" onclick="resetAllProgress()">🔄 重設所有完成狀態</button>
+    </div>
+
+    <div id="itineraryContainer"></div>
+  </div>
+
+  <!-- ================= TAB 2: 逛街・一番賞・Donki・文具・玩具地圖 ================= -->
+  <div id="tab-shopping" class="tab-panel">
+    <div class="voucher-card">
+      <h2 style="margin:0 0 6px 0; font-size:1.15rem;">🎯 沿途逛街掃貨總覽（一番賞・Donki・文具・玩具）</h2>
+      <p style="margin:0; font-size:0.86rem; color:var(--text-sub);">已按每日順路區域整理好最就腳店舖，附帶 MapCode 與長輩休息配套，點擊可直接導航。</p>
+    </div>
+    <div id="shoppingGuideContainer"></div>
+  </div>
+
+  <!-- ================= TAB 3: 日文溝通卡 + 發聲 ================= -->
+  <div id="tab-jp" class="tab-panel">
+    <div class="voucher-card">
+      <h2 style="margin:0 0 6px 0; font-size:1.15rem;">🇯🇵 現場實用日文卡（支援日文朗讀＋全螢幕放大）</h2>
+      <p style="margin:0; font-size:0.85rem; color:var(--text-sub);">按 <b>🔊 播放日文</b> 可直接讀給店員聽；按 <b>🔍 放大展示</b> 會全螢幕顯示大字給店員看。</p>
+    </div>
+    <div id="jpCardsContainer"></div>
+  </div>
+
+  <!-- ================= TAB 4: 憑證・酒店・雪地清單 ================= -->
+  <div id="tab-vouchers" class="tab-panel">
+    <div class="voucher-card">
+      <h3 style="margin:0 0 8px 0;">❄️ 雪地自駕與長輩出行必備 Check-list</h3>
+      <label class="checklist-item"><input type="checkbox" class="done-checkbox"> <span>❄️ 進入輕井澤 / 越後湯澤雪區前切換 <b>4WD 四驅模式</b></span></label>
+      <label class="checklist-item"><input type="checkbox" class="done-checkbox"> <span>🚘 晚上泊車過夜後<b>豎起前後雨刷</b>（防止結冰黏死玻璃）</span></label>
+      <label class="checklist-item"><input type="checkbox" class="done-checkbox"> <span>⛽ 還車前入滿 <b>Regular（紅色油槍）</b>並保留油站收據</span></label>
+      <label class="checklist-item"><input type="checkbox" class="done-checkbox"> <span>🪪 隨身帶齊<b>長輩護照正本</b>（葛西水族園 65 歲半價 ¥350＋商場退稅）</span></label>
+      <label class="checklist-item"><input type="checkbox" class="done-checkbox"> <span>🪑 臨時入餐廳出示「全熟食＋走生蛋/半熟蛋＋普通餐桌椅」日文卡</span></label>
+      <div style="margin-top:12px; padding:11px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px;">
+        <div style="font-size:0.9rem; font-weight:900; color:#1e3a8a; margin-bottom:6px;">❄️ 雪地自駕即時天氣與高速公路路況直連（出發前必看）</div>
+        <div class="action-btn-row">
+          <a class="act-link-btn map" target="_blank" href="https://www.jartic.or.jp/">🚦 JARTIC 日本道路交通情報中心（即時封路/雪鏈管制）</a>
+          <a class="act-link-btn map" target="_blank" href="https://www.drivetraffic.jp/">🛣️ NEXCO ドラぷら（關越道・上信越道即時路況）</a>
+          <a class="act-link-btn map" target="_blank" href="https://weather.yahoo.co.jp/weather/jp/20/4820/20321.html">🌨️ Yahoo! 輕井澤町天氣</a>
+          <a class="act-link-btn map" target="_blank" href="https://weather.yahoo.co.jp/weather/jp/15/5420/15461.html">🌨️ Yahoo! 越後湯澤町天氣</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <h3 style="margin:0 0 10px 0;">🎫 重要預約與電子憑證速查</h3>
+
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <b>🚗 Nippon Rent-A-Car 成田機場營業所</b><br>
+        預約號：<code>Z78016</code>（L**** Y** L***｜4WD・雪胎・禁煙車）<br>
+        電話：<code>050-1712-2770</code> ｜ MapCode：<code>137 644 745*11</code>
+      </div>
+
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <b>🗼 東京晴空塔（12/22 16:00–16:30 入場）</b><br>
+        Klook 訂單：<code>16826041572709</code> ｜ 票號：<code>03feffee</code> / <code>7d031b62</code><br>
+        <span style="font-size:0.84rem; color:var(--text-sub);">4 樓直接出示 QR Code 掃碼入場</span>
+      </div>
+
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <b>🛌 日本橋 西川 本店訂製枕頭（12/26）</b><br>
+        15:00 L**** Y** L***：<code>NEwIYyCJF</code><br>
+        16:00 C*** Y** K***：<code>I2ew6Vytw</code>
+      </div>
+
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <b>🦀 かに道楽 西新宿5丁目店（12/26 18:30）</b><br>
+        電話預約（L**** Y** L***，2名）｜電話：<code>03-3375-5252</code>（普通椅／掘炬燵）
+      </div>
+
+      <div style="padding-top:10px;">
+        <b>🏠 SMALL WORLDS TOKYO（12/27 建議使用）</b><br>
+        Klook 憑證：<code>1P2Q2YG9SV8L</code> ｜ 代理商號：<code>QBT519213</code>
+        <div class="warn-box">
+          ⚠️ 重要入場防誤觸提示：到達入口開啟電子票後，必須交由職員向右滑動核銷，切勿自行滑動以免門票失效！
+        </div>
+      </div>
+    </div>
+
+    <div class="voucher-card">
+      <h3 style="margin:0 0 10px 0;">🏨 四間住宿酒店與停車場規則總覽</h3>
+      <div id="hotelsListContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- 底部固定緊急聯絡／酒店地址按鈕 -->
+<div class="sos-fab">
+  <button class="sos-btn" onclick="openEmergencyModal()">🆘 酒店地址 / 緊急聯絡卡（給店員看）</button>
+</div>
+
+<!-- 全螢幕 Modal -->
+<div class="modal-overlay" id="universalModal" onclick="closeModalOnBg(event)">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const itineraryData = [
+  {
+    "dayId": "day1",
+    "dayLabel": "Day 1｜12月21日（週一）",
+    "routeTitle": "成田機場 → 日本橋 → 銀座和牛涮涮鍋",
+    "hotelName": "Tokyu Stay 日本橋（東急ステイ日本橋）",
+    "hotelAddr": "〒103-0023 東京都中央区日本橋本町4-7-9",
+    "hotelTel": "03-3231-0109",
+    "elderSummary": "第一日朝早搭國泰去東京成田，下午 3 點入住日本橋酒店先瞓個晏覺。傍晚去銀座行室內百貨（睇玩具、文具同買日本士多啤梨），夜晚 7 點喺銀座食黑毛和牛涮涮鍋（全部煮熟、有普通餐桌椅）。",
+    "activities": [
+      {
+        "id": "d1_1",
+        "time": "08:15 – 13:10",
+        "elderTime": "朝早 8 點 15 分",
+        "title": "國泰航空 CX526 飛往東京成田機場 (T2)",
+        "brief": "13:10 抵達成田第 2 航廈，辦理入境及領取行李。",
+        "tags": [
+          "comfort"
+        ],
+        "comfortNote": "✈️ 抵達 T2 後全程有電梯及平路通道，不急趕慢行即可。",
+        "nav": {
+          "name": "成田国際空港 第2旅客ターミナル",
+          "addr": "〒282-0004 千葉県成田市古込1-1",
+          "tel": "0476-34-8000",
+          "mapcode": "137 643 324*66",
+          "voucher": "國泰 CX526｜長輩輪椅/優先通道視需要現場協助"
+        },
+        "parking": "【首選】成田機場 P2 立體停車場（直通 T2）：首 30 分免費，其後 ¥260/30分，24h 上限 ¥2,100。",
+        "driveToNext": "🚶 步行／接駁巴士約 10–15 分鐘 ➔ 前往成田機場取車處",
+        "elderFood": "✈️ 機上享用國泰航空早餐／午餐（已安排正常熟食飛機餐）。",
+        "elderSpotInfo": "抵達成田第 2 航廈後全程有電梯與平路通道，慢慢行辦理入境同拎行李即可。"
+      },
+      {
+        "id": "d1_2",
+        "time": "13:30 – 14:30",
+        "elderTime": "下午 1 點半",
+        "title": "Nippon Rent-A-Car 成田機場營業所取車",
+        "brief": "預約號 Z78016｜核對 4WD 四驅、雪胎及禁煙車。",
+        "tags": [
+          "booked"
+        ],
+        "comfortNote": "🚐 於 T2 抵達大堂 1F 櫃檯乘專人接駁車往營業所，長輩可坐著等候。",
+        "nav": {
+          "name": "ニッポンレンタカー 成田空港営業所",
+          "addr": "〒282-0004 千葉県成田市古込字込前154-4",
+          "tel": "050-1712-2770",
+          "mapcode": "137 644 745*11",
+          "voucher": "預約編號：Z78016（L**** Y** L***｜Intermediate Plus 4WD 雪胎）"
+        },
+        "parking": "營業所專用取車區免費（¥0）。",
+        "driveToNext": "🚗 自駕約 55–65 分鐘（京葉道路／首都高，約 65 km）➔ 前往日本橋酒店",
+        "elderFood": "🥤 營業所等候區設有自動販賣機及休息座位，可飲杯熱茶稍作休息。",
+        "elderSpotInfo": "乘租車公司接駁小巴約 10 分鐘到達營業所，領取四驅雪胎私家車出發去東京市區。"
+      },
+      {
+        "id": "d1_3",
+        "time": "15:00 Check-in（14:30 抵達寄存）",
+        "elderTime": "下午 3 點 Check-in",
+        "title": "入住 Tokyu Stay 日本橋（Check-in 15:00）＆ 長輩午休",
+        "brief": "Agoda 1784723584｜放低行李，長輩充份午休恢復體力。",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "🛏️ 酒店房內設有洗乾衣機及微波爐，長輩可安心休息至傍晚再出發食晚飯。",
+        "nav": {
+          "name": "東急ステイ日本橋",
+          "addr": "〒103-0023 東京都中央区日本橋本町4-7-9",
+          "tel": "03-3231-0109",
+          "mapcode": "737 229*23",
+          "voucher": "Agoda 訂單：1784723584（雙人房 A 禁煙・連住 2 晚）"
+        },
+        "parking": "【注意：酒店無專用停車場】\n【首選】日本橋本町4丁目周邊投幣車位（步行 1–3 分鐘，電話 0120-77-8924）：24h 上限約 ¥1,800–¥2,400。\n【次選】東京都八重洲駐車場（地下 265 台，電話 03-3274-2641，MapCode 737 167*52）：24h 上限 ¥2,400（夜間 22:00–08:00 上限 ¥1,000）。",
+        "driveToNext": "🚗 自駕約 10–12 分鐘（約 3 km，或步行約 20 分鐘）➔ 前往銀座 Marronnier Gate",
+        "elderFood": "🍵 酒店房間內備有電熱水壺、微波爐及洗乾衣機，可沖熱茶休息。",
+        "elderSpotInfo": "入住日本橋酒店（連住 2 晚），放低行李後安心午睡至傍晚 5 點半再出發食晚飯。"
+      },
+      {
+        "id": "d1_4",
+        "time": "17:45 – 18:45",
+        "elderTime": "傍晚 5 點 45 分",
+        "title": "晚餐前輕鬆逛：Hands 銀座 / 銀座三越 / 博品館玩具公園",
+        "brief": "與晚餐同棟或步行可達，買新鮮士多啤梨、和風文具及玩具。",
+        "tags": [
+          "stationery",
+          "toy",
+          "ichiban",
+          "shop",
+          "donki"
+        ],
+        "comfortNote": "🛗 全室內百貨有電梯及休息區，暖氣充足不吹冷風。",
+        "shoppingSpots": [
+          {
+            "type": "stationery",
+            "badge": "✒️ 精品文具",
+            "text": "Hands 銀座店（Marronnier Gate 銀座1 2–4F，與晚餐同棟）：精緻手帳、保溫杯、旅遊雜貨，消費可合併折抵停車場！"
+          },
+          {
+            "type": "toy",
+            "badge": "🧸 經典玩具",
+            "text": "銀座博品館 TOY PARK（銀座 8-8-11，車程 3 分鐘）：4 層樓老牌大型玩具百貨，模型、毛公仔、扭蛋齊全。"
+          },
+          {
+            "type": "donki",
+            "badge": "🐧 驚安殿堂",
+            "text": "Don Quijote 銀座本館（中央區銀座 8-10，24 小時營業）：開架藥妝、零食伴手禮補貨。"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：Marronnier Gate 銀座1（Hands）＆ 銀座三越超市",
+          "detail": "逛同棟 2–4F Hands 或步行 2 分鐘去銀座三越 B2/B3 買日本時令士多啤梨及和菓子。",
+          "mapcode": "737 107*85",
+          "tel": "03-5159-1287",
+          "addr": "〒104-0061 東京都中央区銀座2-2-14",
+          "elderLabel": "首選：同棟 Hands 銀座百貨 ＋ 銀座三越超市買士多啤梨"
+        },
+        "choiceB": {
+          "label": "備選：銀座伊東屋本店 / UNIQLO TOKYO / COREDO 室町",
+          "detail": "步行 3 分鐘逛 12 層文具旗艦店伊東屋或 UNIQLO 買發熱衣；或先在酒店旁 COREDO 室町逛街。",
+          "mapcode": "737 108*21",
+          "tel": "03-3561-8311",
+          "addr": "〒104-0061 東京都中央区銀座2-7-15",
+          "elderLabel": "備選：銀座伊東屋 12 層文具殿堂 ／ 博品館玩具店 ／ UNIQLO 買保暖衣"
+        },
+        "nav": {
+          "name": "マロニエゲート銀座1",
+          "addr": "〒104-0061 東京都中央区銀座2-2-14",
+          "tel": "03-5159-1287",
+          "mapcode": "737 107*85",
+          "voucher": "銀座三越 MapCode：737 077*44｜博品館 MapCode：737 076*52"
+        },
+        "parking": "【首選】Marronnier Gate 銀座1 地下停車場（限高 2.0m，電話 03-5159-1287）：30分 ¥310，館內（含晚餐）消費滿 ¥5,000 免費 2 小時。\n【次選】西銀座停車場（800 台，電話 03-3561-1001，MapCode 737 106*36）：24h 上限 ¥2,400。",
+        "driveToNext": "🛗 同棟乘電梯直達 12F（0 分鐘車程）➔ 銀座しゃぶ通晚餐",
+        "elderFood": "🍓 銀座三越 B2/B3 食品街有新鮮日本士多啤梨、和菓子及熟食；晚餐前唔好食太飽，留肚食和牛！",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 逛晚餐同棟嘅 Hands 銀座（精品文具、保溫杯）＋ 銀座三越超市；2️⃣ 行 3 分鐘去博品館玩具公園（4 層樓毛公仔模型）或伊東屋文具店。"
+      },
+      {
+        "id": "d1_5",
+        "time": "19:00 – 21:00",
+        "elderTime": "夜晚 7 點正",
+        "title": "晚餐：銀座しゃぶ通 マロニエゲート店（黑毛和牛涮涮鍋）",
+        "brief": "已預約保證窗邊席（USFQDDTCCC）｜全熟食熱鍋、普通餐桌椅。",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "🪑 已確保普通餐桌椅及窗邊位置，全熟和牛與新鮮蔬菜暖胃安心。",
+        "nav": {
+          "name": "銀座しゃぶ通 マロニエゲート店",
+          "addr": "〒104-0061 東京都中央区銀座2-2-14 マロニエゲート銀座1 12F",
+          "tel": "03-5159-1287",
+          "mapcode": "737 107*85",
+          "voucher": "Tabelog 預約號：USFQDDTCCC（2名・美幸套餐・已付系統費 JPY 880，餐費現場結帳）"
+        },
+        "parking": "【首選】同棟 Marronnier Gate 銀座1 地下停車場：憑晚餐收據滿 ¥5,000 享 2 小時免費泊車。",
+        "driveToNext": "🚗 餐後自駕約 10–12 分鐘 ➔ 返回 Tokyu Stay 日本橋休息",
+        "elderFood": "🍲 【晚餐】黑毛和牛涮涮鍋套餐（全熟熱鍋牛肉、豬肉、新鮮蔬菜、烏龍麵及甜品，走生蛋、全熟食）。",
+        "elderSpotInfo": "已預訂 Marronnier Gate 12 樓窗邊普通餐桌椅，不用跪坐榻榻米，邊睇銀座夜景邊食熱鍋。"
+      }
+    ],
+    "checkIn": "15:00 起",
+    "checkOut": "12/23 11:00 前"
+  },
+  {
+    "dayId": "day2",
+    "dayLabel": "Day 2｜12月22日（週二）",
+    "routeTitle": "葛西臨海水族園 → 幕張 AEON → 晴空塔日落夜景",
+    "hotelName": "Tokyu Stay 日本橋（續住第 2 晚）",
+    "hotelAddr": "〒103-0023 東京都中央区日本橋本町4-7-9",
+    "hotelTel": "03-3231-0109",
+    "elderSummary": "第二日朝早去葛西臨海水族園睇企鵝同大魚缸（65歲出示護照半價），順便坐大摩天輪睇東京灣海景。中午去超大間幕張 AEON 食炭烤牛舌或炸豬排午飯，黃昏上東京晴空塔睇日落夜景同聖誕燈飾，夜晚食炭烤鰻魚飯。",
+    "activities": [
+      {
+        "id": "d2_1",
+        "time": "09:30 – 12:15",
+        "elderTime": "朝早 9 點半",
+        "title": "葛西臨海水族園 ＆ 鑽石與花大摩天輪",
+        "brief": "自駕約 20 分鐘｜65 歲以上長者出示護照享半價 ¥350！",
+        "tags": [
+          "comfort"
+        ],
+        "comfortNote": "♿ 全館斜坡電梯無階梯設計；順遊大摩天輪全程坐著飽覽東京灣海景，長者亦享敬老優惠。",
+        "nav": {
+          "name": "葛西臨海水族園",
+          "addr": "〒134-8587 東京都江戸川区臨海町6-2-3",
+          "tel": "03-3869-5152",
+          "mapcode": "508 824*30",
+          "voucher": "現場購票：一般 ¥700｜65歲以上出示護照正本 ¥350"
+        },
+        "parking": "【首選】葛西臨海公園第一駐車場（平面 181 台，電話 03-3877-0725，MapCode 508 824*01）：首 1h ¥400，其後 ¥200/30分（12h 上限 ¥1,600）。",
+        "driveToNext": "🚗 自駕約 20–25 分鐘（灣岸線／國道357號，約 16 km）➔ 前往幕張新都心 AEON",
+        "elderFood": "☕ 園內設有室內海景餐廳「Sea Wind」及咖啡室，行攰可坐低飲熱飲食小食。",
+        "elderSpotInfo": "【景點亮點】1️⃣ 葛西臨海水族園：全室內斜坡電梯無階梯，睇巨型黑潮大魚缸同户外企鵝群（65歲出示護照半價 ¥350）；2️⃣ 順遊旁邊「鑽石與花大摩天輪」，全程坐喺冷暖氣車廂 17 分鐘高空飽覽東京灣同富士山遠景。"
+      },
+      {
+        "id": "d2_2",
+        "time": "12:30 – 14:45",
+        "elderTime": "中午 12 點半",
+        "title": "永旺夢樂城幕張新都心店（超大型旗艦 AEON Mall）",
+        "brief": "首 4 小時免費泊車！食炭烤牛舌／炸豬排午膳＋逛超市與玩具文具。",
+        "tags": [
+          "shop",
+          "comfort",
+          "ichiban",
+          "toy",
+          "stationery"
+        ],
+        "comfortNote": "🛋️ 商場極寬敞，每層設多張軟墊長椅休息區及無障礙洗手間，美食街提供利久牛舌、MAiSEN 炸豬排等全熟熱食。",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 一番賞/玩具",
+            "text": "Grand Mall 3F「ホビーゾーン (Hobby Zone)」＆「Toys\"R\"Us 玩具反斗城」：模型、扭蛋及多款最新一番賞抽獎！"
+          },
+          {
+            "type": "stationery",
+            "badge": "✒️ 文具雜貨",
+            "text": "Grand Mall 2F「未来屋書店」文具專區 ＆ 3COINS+plus：日系設計文具與生活小物。"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：永旺夢樂城幕張新都心店（首 4 小時免費泊車）",
+          "detail": "車程 20 分鐘，7,300 個車位首 4 小時完全免費，食熟食午飯＋逛超市與玩具文具。",
+          "mapcode": "6 373 594*14",
+          "tel": "043-351-7500",
+          "addr": "〒261-8535 千葉県千葉市美浜区豊砂1-1",
+          "elderLabel": "首選：幕張新都心旗艦 AEON（超寬敞多座位休息＋豐富美食街）"
+        },
+        "choiceB": {
+          "label": "備選：AEON STYLE 有明花園（縮短往晴空塔車程）",
+          "detail": "若想提早返東京市區，可改去台場有明花園午膳，首 1 小時免費，滿 ¥4,000 免費 3 小時。",
+          "mapcode": "735 397*41",
+          "tel": "03-6380-7500",
+          "addr": "〒135-0063 東京都江東区有明2-1-8",
+          "elderLabel": "備選：有明花園 AEON（提早返東京市區、縮短往晴空塔車程）"
+        },
+        "nav": {
+          "name": "イオンモール幕張新都心",
+          "addr": "〒261-8535 千葉県千葉市美浜区豊砂1-1",
+          "tel": "043-351-7500",
+          "mapcode": "6 373 594*14",
+          "voucher": "首 4 小時免費泊車（滿 ¥1,000 加送 1h 共 5h 免費）"
+        },
+        "parking": "【首選】AEON MALL 幕張新都心立體／平面停車場（7,300 台）：首 4 小時完全免費（¥0）。\n【次選】三井 Outlet 幕張立體停車場：首 1h ¥300，滿 ¥3,000 免費 2h。",
+        "driveToNext": "🚗 自駕約 35–45 分鐘（京葉道路／首都高，約 32 km）➔ 前往東京晴空塔",
+        "elderFood": "🍱 【午餐】永旺夢樂城美食餐廳街（全熟熱食任揀）：仙台利久炭烤牛舌定食、MAiSEN 炸豬排飯、日式拉麵或天婦羅定食。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 幕張新都心超大型 AEON（每層都有好多軟墊長椅可以坐，逛超市、玩具文具街）；2️⃣ 提早返市區去有明花園商場食午飯行街。"
+      },
+      {
+        "id": "d2_3",
+        "time": "16:00 – 20:30",
+        "elderTime": "下午 4 點正",
+        "title": "東京晴空塔 Tokyo Skytree（350m+450m）＆ Solamachi 聖誕市集",
+        "brief": "已訂 16:00–16:30 日落黃金時段入場｜晚餐炭烤鰻魚飯＋逛動漫文具街。",
+        "tags": [
+          "booked",
+          "comfort",
+          "ichiban",
+          "toy",
+          "stationery"
+        ],
+        "comfortNote": "🌇 乘高速電梯直達展望台坐賞日落夜景；晚餐於 6F 備長鰻魚飯或勝博殿炸豬排（普通餐桌椅），4F 廣場賞聖誕燈飾。",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 一番賞/動漫",
+            "text": "Solamachi 4F「Jump Shop」、「Pokémon Center Skytree Town」、「Tree Village」＆ 扭蛋專區：大量限定周邊與一番賞！"
+          },
+          {
+            "type": "stationery",
+            "badge": "✒️ 文具手信",
+            "text": "Solamachi 3F「LoFt 晴空塔店」＆ 4F 和風雜貨街：超好逛日系文具、季節明信片與包裝精美手信。"
+          }
+        ],
+        "nav": {
+          "name": "東京スカイツリー（Tokyo Skytree）",
+          "addr": "〒131-0045 東京都墨田区押上1-1-2",
+          "tel": "03-6700-4822",
+          "mapcode": "742 770*50",
+          "voucher": "Klook 訂單：16826041572709｜票號：03feffee / 7d031b62（4F 出示 QR Code）"
+        },
+        "parking": "【首選】東京スカイツリータウン地下／立體停車場（限高 2.1m，電話 03-6700-4833，MapCode 742 770*22）：30分 ¥450，Solamachi 商場滿 ¥3,000 免費 1h、滿 ¥5,000 免費 2h、滿 ¥7,000 免費 3h（門票除外）。",
+        "driveToNext": "🚗 餐後自駕約 15–20 分鐘（約 6.5 km）➔ 返回 Tokyu Stay 日本橋休息",
+        "elderFood": "🍱 【晚餐】晴空塔 6 樓餐廳街（普通餐桌椅）：「備長」炭烤鰻魚飯三吃（全熟香脆）或「勝博殿」日式炸豬排定食。",
+        "elderSpotInfo": "【景點亮點】乘高速電梯直上 350m 及 450m 展望台，坐著睇東京日落變璀璨夜景；落樓逛 4 樓聖誕市集燈飾同精品手信街。"
+      }
+    ],
+    "checkIn": "已入住（續住第 2 晚）",
+    "checkOut": "12/23 11:00 前"
+  },
+  {
+    "dayId": "day3",
+    "dayLabel": "Day 3｜12月23日（週三）",
+    "routeTitle": "東京 → 高崎 AEON → 輕井澤 Outlet 與中式晚宴",
+    "hotelName": "輕井澤王子大飯店西館（已包中餐廳「桃李」晚早餐）",
+    "hotelAddr": "〒389-0193 長野県北佐久郡軽井沢町軽井沢1016-87",
+    "hotelTel": "0267-42-1111",
+    "elderSummary": "第三日朝早 11 點前退房揸車去輕井澤，中午喺高崎大商場食出名嘅群馬烤雞飯同休息。下午 3 點入住輕井澤王子大飯店，可以行平坦 Outlet 或者去睇浪漫聖誕燭光教堂，夜晚喺酒店中餐廳「桃李」食熱騰騰中菜。",
+    "activities": [
+      {
+        "id": "d3_1",
+        "time": "09:30（11:00 前 Check-out）→ 13:30",
+        "elderTime": "朝早 9 點半退房出發",
+        "title": "日本橋退房（Check-out 11:00 前）→ 高崎 AEON 午餐",
+        "brief": "關越道高崎 IC 旁長途休息站｜美食廣場享群馬名物「登利平」烤雞飯。",
+        "tags": [
+          "shop",
+          "comfort",
+          "ichiban"
+        ],
+        "comfortNote": "🚻 長途車程最佳中途站，平地大車位、無障礙洗手間齊全，長輩落車伸展及享用熱騰騰熟食午膳。",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 一番賞/玩具",
+            "text": "AEON MALL 高崎 3F「Hobby Zone」＆「namco 遊戲中心」：抽一番賞、夾公仔機，亦可補購暖暖包與防滑鞋套。"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：AEON MALL 高崎（全天候完全免費泊車）",
+          "detail": "4,000 個平面車位完全免費，食登利平全熟烤雞定食、去洗手間休息。",
+          "mapcode": "20 781 514*60",
+          "tel": "027-310-9000",
+          "addr": "〒370-3521 群馬県高崎市棟高町1400",
+          "elderLabel": "首選：高崎 AEON 中途休息站（平地大車位・食群馬名物烤雞飯）"
+        },
+        "choiceB": {
+          "label": "備選：直駛輕井澤王子購物廣場用膳",
+          "detail": "若精神充足想早到輕井澤，可略過高崎直接開往輕井澤 Outlet 美食街食午飯。",
+          "mapcode": "292 676 677*23",
+          "tel": "0267-42-5211",
+          "addr": "〒389-0102 長野県北佐久郡軽井沢町軽井沢",
+          "elderLabel": "備選：直接開往輕井澤王子購物廣場美食街用膳"
+        },
+        "nav": {
+          "name": "イオンモール高崎",
+          "addr": "〒370-3521 群馬県高崎市棟高町1400",
+          "tel": "027-310-9000",
+          "mapcode": "20 781 514*60",
+          "voucher": "高崎白衣大觀音順遊 MapCode：20 571 384*44（免費參拜停車）"
+        },
+        "parking": "【首選】AEON MALL 高崎平面／屋頂停車場（4,000 台）：全天候完全免費（¥0）。",
+        "driveToNext": "🚗 自駕約 50–60 分鐘（上信越自動車道・碓冰輕井澤 IC，約 52 km）➔ 前往輕井澤王子西館",
+        "elderFood": "🍗 【午餐】高崎 AEON 美食廣場：群馬老字號「登利平」炭烤雞肉便當／定食（全熟醬燒雞肉配日本米飯，香口易入口）。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 關越道中途站「高崎 AEON」食午飯、去無障礙洗手間同伸展雙腳；2️⃣ 如果精神好好，直接揸車去輕井澤 Outlet 美食街食午飯。"
+      },
+      {
+        "id": "d3_2",
+        "time": "15:00 Check-in – 18:00",
+        "elderTime": "下午 3 點 Check-in",
+        "title": "入住輕井澤王子大飯店西館（Check-in 15:00）＆ Outlet ／ 高原教會",
+        "brief": "官網預約 43795SH299257｜泊好車步行直通 Outlet，傍晚賞夢幻燭光。",
+        "tags": [
+          "booked",
+          "comfort",
+          "shop"
+        ],
+        "comfortNote": "🌲 酒店直通平坦 Outlet 園區；高原教會與榆樹街小鎮均為平緩木棧道，非常適合長輩慢慢散步。",
+        "nav": {
+          "name": "軽井沢プリンスホテル ウエスト",
+          "addr": "〒389-0193 長野県北佐久郡軽井沢町軽井沢1016-87",
+          "tel": "0267-42-1111",
+          "mapcode": "292 647 410*44",
+          "voucher": "官網直訂：43795SH299257｜高原教會 MapCode：292 671 542*77"
+        },
+        "parking": "【首選】飯店西館住客專用平面停車場（約 200 台，直達大堂）：住客優待 ¥1,000／晚（退房日可停至下午，入住期間自由進出）。",
+        "driveToNext": "🚶 酒店內步行／乘電梯 2 分鐘（0 分鐘車程）➔ 前往西館中餐廳「桃李」",
+        "elderFood": "🍰 輕井澤 Outlet 咖啡廳或榆樹街小鎮「丸山咖啡」可飲熱咖啡、食信州蘋果批下午茶。",
+        "elderSpotInfo": "【景點亮點】入住輕井澤王子大飯店西館，步行直通平坦寬敞嘅王子 Outlet 園區（多長椅休息）；傍晚可順遊「輕井澤高原教會」欣賞森林浪漫聖誕燭光燈飾。"
+      },
+      {
+        "id": "d3_3",
+        "time": "18:30 – 20:30",
+        "elderTime": "夜晚 6 點半",
+        "title": "晚餐：酒店西館中餐廳「桃李 (Tohri)」",
+        "brief": "住宿方案已包含晚早餐！精緻全熟中式熱菜，長輩食得最暖胃習慣。",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "🍲 唔使再揸車外出，乘酒店電梯直達餐廳，享用熱騰騰正宗中菜。",
+        "nav": {
+          "name": "軽井沢プリンスホテル ウエスト 中国料理 桃李",
+          "addr": "〒389-0193 長野県北佐久郡軽井沢町軽井沢1016-87",
+          "tel": "0267-42-1111",
+          "mapcode": "292 647 410*44",
+          "voucher": "已包含於住宿方案內"
+        },
+        "parking": "已包含於住客專用停車場 ¥1,000／晚內。",
+        "driveToNext": "🛌 餐後直接上房休息（今晚住輕井澤王子大飯店西館）",
+        "elderFood": "🥢 【晚餐】酒店西館中餐廳「桃李」中式晚宴（住宿方案已包，熱騰騰全熟廣東／中式精緻小菜、點心同熱湯，長輩最習慣）。",
+        "elderSpotInfo": "唔使再出酒店吹冷風，乘電梯落樓即到餐廳，食完直接返房休息。"
+      }
+    ],
+    "checkIn": "15:00 起（最晚 19:30 前）",
+    "checkOut": "12/24 11:00 前"
+  },
+  {
+    "dayId": "day4",
+    "dayLabel": "Day 4｜12月24日（週四）",
+    "routeTitle": "雲場池・佐久平 AEON → 雪國越後湯澤溫泉與和牛晚餐",
+    "hotelName": "利夫馬克斯度假村越後湯澤（已包一泊二食和牛晚餐＋早餐）",
+    "hotelAddr": "〒949-6101 新潟県南魚沼郡湯沢町湯沢330",
+    "hotelTel": "025-784-2610",
+    "elderSummary": "第四日朝早行平地環湖雲場池睇雪景（或者行舊輕井澤老街買果醬），中午喺佐久平商場食午飯買信州蜜蘋果。下午去雪國越後湯澤，坐大纜車上山頂賞雪景或者浸站前免費足湯，夜晚入住溫泉酒店食豐富和牛晚宴。",
+    "activities": [
+      {
+        "id": "d4_1",
+        "time": "09:00（11:00 前 Check-out）→ 12:30",
+        "elderTime": "朝早 9 點正（11 點前退房）",
+        "title": "雲場池雪景（11:00 前退房）→ 佐久平 AEON 補給",
+        "brief": "雲場池全平地無階梯 15 分鐘一圈；佐久平 AEON 免費泊車補給。",
+        "tags": [
+          "comfort",
+          "shop",
+          "ichiban"
+        ],
+        "comfortNote": "❄️ 雲場池環湖徑平坦好行；若預報新潟午後大雪，可啟動備案於 11:30 前提早出發走日光雪道。",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 一番賞/電器",
+            "text": "AEON MALL 佐久平 2F 玩具文具區（一番賞＆模型）＋ 周邊 K's Denki / Yamada Denki 逛生活電器，全天候免費泊車。"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：雲場池 / 舊輕井澤老街 ＋ AEON MALL 佐久平（免費泊車）",
+          "detail": "逛老街買澤屋果醬，再到佐久平 AEON 買信州蜜蘋果與雪地零食。",
+          "mapcode": "85 418 668*06",
+          "tel": "0267-66-3111",
+          "addr": "〒385-0029 長野県佐久市佐久平駅南11-10",
+          "elderLabel": "首選：雲場池平地雪景散步 ＋ 舊輕井澤老街 ＋ 佐久平 AEON 補給"
+        },
+        "choiceB": {
+          "label": "備案：大雪天氣提早直駛越後湯澤酒店",
+          "detail": "若午後新潟預報暴雪，縮短購物於 11:30 前出發，確保日照充沛安全抵達。",
+          "mapcode": "190 220 741*07",
+          "tel": "025-784-2610",
+          "addr": "〒949-6101 新潟県南魚沼郡湯沢町湯沢330",
+          "elderLabel": "備案：如遇新潟大雪天氣，提早 11:30 前直駛越後湯澤酒店"
+        },
+        "nav": {
+          "name": "イオンモール佐久平",
+          "addr": "〒385-0029 長野県佐久市佐久平駅南11-10",
+          "tel": "0267-66-3111",
+          "mapcode": "85 418 668*06",
+          "voucher": "雲場池 MapCode：292 645 648*55｜舊輕井澤停車場 MapCode：292 677 744*33"
+        },
+        "parking": "【首選】AEON MALL 佐久平平面／立體停車場：全天候完全免費（¥0）。",
+        "driveToNext": "🚗 自駕約 1 小時 50 分 – 2 小時 15 分（關越道・湯澤 IC，雪地約 145 km）➔ 前往越後湯澤",
+        "elderFood": "🍎 早餐於酒店享用；中午於佐久平 AEON 美食街食熱烏龍麵或定食，並購買新鮮「信州蜜蘋果」上車食。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 漫步「雲場池」（全平地無階梯環湖徑，15 分鐘行完一圈睇冬日湖光雪影）＋ 舊輕井澤老街買澤屋果醬；2️⃣ 如預報新潟午後大雪，縮短購物於 11:30 前提早出發走日光雪道。"
+      },
+      {
+        "id": "d4_2",
+        "time": "13:00 – 17:30",
+        "elderTime": "下午 1 點正",
+        "title": "自駕抵達越後湯澤 → 湯澤高原全景纜車 ／ 站前免費足湯",
+        "brief": "切換 4WD 模式安全行駛｜166 人大型封閉纜車 7 分鐘登頂賞連峰雪景！",
+        "tags": [
+          "comfort"
+        ],
+        "comfortNote": "🚡 免穿滑雪裝備、全程坐車及乘大型室內纜車賞雪景；亦可到湯澤站前足湯「かんなっくり」浸腳驅寒。",
+        "nav": {
+          "name": "湯沢高原パノラマパーク（全景纜車）",
+          "addr": "〒949-6101 新潟県南魚沼郡湯沢町大字湯沢490",
+          "tel": "025-784-3326",
+          "mapcode": "190 250 385*66",
+          "voucher": "站前足湯 MapCode：190 250 183*55"
+        },
+        "parking": "【首選】湯澤高原纜車專用停車場（1,000 台）：平日免費（¥0）／ 週末假日 ¥500。",
+        "driveToNext": "🚗 自駕約 5 分鐘（約 2 km）➔ 前往利夫馬克斯度假村越後湯澤",
+        "elderFood": "♨️ 湯澤站前溫泉街有熱騰騰溫泉饅頭、烤米餅及熱甘酒小食。",
+        "elderSpotInfo": "【景點亮點（免滑雪輕鬆賞雪）】1️⃣ 乘「湯澤高原全景纜車」（166 人大型封閉玻璃車廂，7 分鐘平穩登頂俯瞰雪國連峰）；2️⃣ 亦可到湯澤站前免費足湯「かんなっくり」坐低浸暖腳驅寒。"
+      },
+      {
+        "id": "d4_3",
+        "time": "15:00 Check-in 起／晚宴",
+        "elderTime": "下午 3 點起 Check-in",
+        "title": "入住利夫馬克斯度假村越後湯澤（Check-in 15:00｜包和牛晚宴）",
+        "brief": "Agoda 1779387600｜入住雙床套房、浸溫泉及享用豐富和牛晚餐。",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "♨️ 住客專用停車場完全免費，記得泊車後豎起雨刷防止結冰！",
+        "nav": {
+          "name": "リブマックスリゾート越後湯沢",
+          "addr": "〒949-6101 新潟県南魚沼郡湯沢町湯沢330",
+          "tel": "025-784-2610",
+          "mapcode": "190 220 741*07",
+          "voucher": "Agoda 訂單：1779387600（Suite 禁煙雙床・一泊二食・免費迷你吧）"
+        },
+        "parking": "【首選】飯店住客專用平面停車場（櫃檯登記車牌）：住客完全免費（¥0）。",
+        "driveToNext": "♨️ 晚宴後於酒店浸溫泉休息（記得豎起雨刷防結冰！）",
+        "elderFood": "🥩 【晚餐】酒店包一泊二食「特選和牛晚宴」（全熟涮涮鍋／陶板燒和牛、新潟越光米飯、熱湯及甜品，房內另有免費迷你吧飲品）。",
+        "elderSpotInfo": "入住利夫馬克斯度假村越後湯澤套房，可浸天然溫泉放鬆筋骨。"
+      }
+    ],
+    "checkIn": "15:00 起（晚餐 18:00/19:30）",
+    "checkOut": "12/25 10:00 前"
+  },
+  {
+    "dayId": "day5",
+    "dayLabel": "Day 5｜12月25日（週五）",
+    "routeTitle": "越後湯澤手信街 → 返回東京西新宿",
+    "hotelName": "APA酒店及度假村〈西新宿五丁目駅前タワー〉（連住 3 晚）",
+    "hotelAddr": "〒151-0071 東京都渋谷区本町3-14-1",
+    "hotelTel": "03-5304-7011",
+    "elderSummary": "第五日朝早 10 點前退房行越後湯澤車站手信街，食即包熱騰騰越光米飯糰同飲無酒精熱甘酒，中午喺高速公路大型休息站食群馬豚肉定食同烏龍麵。下午返到東京西新宿酒店，夜晚可以上東京都廳 45 樓免費睇東京夜景，晚餐食和幸炸豬排。",
+    "activities": [
+      {
+        "id": "d5_1",
+        "time": "09:30（10:00 前 Check-out）– 11:45",
+        "elderTime": "朝早 9 點半（10 點前退房）",
+        "title": "越後湯澤退房（Check-out 10:00 前）→ CoCoLo 手信街 ＆ 爆彈飯糰",
+        "brief": "品嚐即包熱飯糰（熟鮭魚/燒牛肉）、無酒精熱甘酒，買新潟米菓手信。",
+        "tags": [
+          "shop",
+          "comfort"
+        ],
+        "comfortNote": "🍙 全室內車站商店街暖氣充足，消費滿 ¥2,000 即享站前停車場 2 小時免費。",
+        "nav": {
+          "name": "CoCoLo湯沢・がんぎどおり",
+          "addr": "〒949-6101 新潟県南魚沼郡湯沢町湯沢2427-1",
+          "tel": "025-784-3321",
+          "mapcode": "190 250 183*55",
+          "voucher": "CoCoLo 湯澤消費滿 ¥2,000 換領 2 小時免費停車券"
+        },
+        "parking": "【首選】越後湯澤站西口町營停車場（緊鄰入口）：首 30 分免費，其後 ¥100/h（消費滿 ¥2,000 免費 2h）。",
+        "driveToNext": "🚗 自駕約 50–60 分鐘（關越道上行，約 65 km）➔ 前往赤城高原 SA 午餐",
+        "elderFood": "🍙 【早午茶點】越後湯澤站 CoCoLo「雪ん洞」爆彈飯糰（選全熟烤三文魚／燒牛肉口味，用頂級南魚沼越光米即包）＋ 無酒精熱甘酒。",
+        "elderSpotInfo": "全室內車站商店街暖氣充足，好行又好買新潟米菓、仙貝同特產手信。"
+      },
+      {
+        "id": "d5_2",
+        "time": "12:00 – 15:30",
+        "elderTime": "中午 12 點正",
+        "title": "關越道返東京午餐：赤城高原 SA（或深谷花園 Outlet 備案）",
+        "brief": "超大型高速公路服務區，設無障礙洗手間與熱騰騰烏龍麵／豚肉定食。",
+        "tags": [
+          "comfort",
+          "shop"
+        ],
+        "comfortNote": "🛣️ 停車場與餐廳全平地無階梯，免費泊車，長輩用餐後可稍微散步舒展筋骨。",
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：赤城高原 SA（上行）或 上里 SA（免費大型平面車位）",
+          "detail": "享用群馬上州麥豚生薑燒定食與熱水澤烏龍麵，設完善無障礙洗手間。",
+          "mapcode": "183 375 412*33",
+          "tel": "0278-24-7251",
+          "addr": "〒379-1204 群馬県利根郡昭和村森下1650",
+          "elderLabel": "首選：赤城高原 SA 休息站（全平地、食群馬豚肉定食同水澤烏龍麵）"
+        },
+        "choiceB": {
+          "label": "備案：深谷花園 Premium Outlets / AEON MALL 高崎",
+          "detail": "深谷花園 Outlet 全平層無階梯，約 3,000 個免費車位，逛街用餐更豐富。",
+          "mapcode": "45 488 612*44",
+          "tel": "048-584-8700",
+          "addr": "〒369-1244 埼玉県深谷市黒田169",
+          "elderLabel": "備選：深谷花園 Premium Outlets（全平層花園式商場食午飯行街）"
+        },
+        "nav": {
+          "name": "赤城高原サービスエリア（上り）",
+          "addr": "〒379-1204 群馬県利根郡昭和村森下1650",
+          "tel": "0278-24-7251",
+          "mapcode": "183 375 412*33",
+          "voucher": "上里 SA（上行）MapCode：45 811 235*77"
+        },
+        "parking": "【首選】赤城高原 SA / 上里 SA / 深谷花園 Outlet 停車場：全部完全免費（¥0）。",
+        "driveToNext": "🚗 自駕約 1 小時 45 分 – 2 小時（關越道／首都高，約 135 km）➔ 前往西新宿 APA 酒店",
+        "elderFood": "🍜 【午餐】赤城高原服務區美食餐廳：群馬上州麥豚生薑燒定食、熱騰騰水澤烏龍麵（全熟熱食）。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 高速公路大型休息站「赤城高原 SA」（平地無階梯，食完稍作休息）；2️⃣ 「深谷花園 Premium Outlets」（全平層設計，逛街選擇更多）。"
+      },
+      {
+        "id": "d5_3",
+        "time": "15:00 Check-in 起（預計 16:00 抵達）",
+        "elderTime": "下午 3 點起 Check-in",
+        "title": "入住 APA酒店及度假村〈西新宿五丁目駅前タワー〉（Check-in 15:00）",
+        "brief": "Agoda 1784729802｜辦理 Check-in 連住 3 晚，酒店設大浴場可浸浴放鬆。",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "🏨 酒店門口即為地鐵站與平路街道，周邊有便利店及超市，極之方便。",
+        "nav": {
+          "name": "アパホテル＆リゾート〈西新宿五丁目駅タワー〉",
+          "addr": "〒151-0071 東京都渋谷区本町3-14-1",
+          "tel": "03-5304-7011",
+          "mapcode": "736 135*41",
+          "voucher": "Agoda 訂單：1784729802（Ref: 2610112214980262171｜禁煙雙床）"
+        },
+        "parking": "【首選】飯店平面翻板式停車場（31 台，先到先得）：住客 ¥3,000／晚（15:00–翌 11:00，注意中途出庫需重新計費！）。\n【次選】周邊投幣停車場（タイムズ西新宿4丁目等，步行 2–4 分鐘，MapCode 736 136*12）：24h 上限 ¥1,800–¥2,500（夜間 18:00–08:00 上限僅 ¥500–¥600，中途要開車外出首選！）。",
+        "driveToNext": "🚗 自駕約 5 分鐘（約 1.5 km）➔ 前往東京都廳展望室夜景",
+        "elderFood": "🏪 酒店樓下即有便利店及超市，方便買宵夜、水果同熱飲。",
+        "elderSpotInfo": "入住西新宿五丁目 APA 酒店（連住 3 晚），酒店設有大浴場可浸浴，門口街道平坦好行。"
+      },
+      {
+        "id": "d5_4",
+        "time": "18:30 – 21:00",
+        "elderTime": "夜晚 6 點半",
+        "title": "東京都廳 45 樓免費展望室夜景 ＆ 新宿西口逛街（Yodobashi / Donki）",
+        "brief": "距酒店 5 分鐘車程｜乘高速電梯直達 202 米高空免費飽覽新宿摩天夜景。",
+        "tags": [
+          "comfort",
+          "donki",
+          "ichiban",
+          "toy"
+        ],
+        "comfortNote": "🌃 展望室全室內暖氣開放至 22:00，免費入場且有座位休息；晚餐可於新宿西口和幸炸豬排享用全熟定食。",
+        "shoppingSpots": [
+          {
+            "type": "toy",
+            "badge": "🎮 玩具/一番賞",
+            "text": "Yodobashi Camera 新宿西口本店「Hobby・玩具館」（西新宿 1-11-1）：整棟模型、LEGO、扭蛋機海及大量一番賞！"
+          },
+          {
+            "type": "donki",
+            "badge": "🐧 驚安殿堂",
+            "text": "Don Quijote 新宿東南口店 / 歌舞伎町店（24 小時營業）：藥妝、零食、行李箱及免稅掃貨。"
+          }
+        ],
+        "nav": {
+          "name": "東京都庁 展望室",
+          "addr": "〒163-8001 東京都新宿区西新宿2-8-1",
+          "tel": "03-5321-1111",
+          "mapcode": "736 198*52",
+          "voucher": "Yodobashi 新宿西口 MapCode：736 229*14"
+        },
+        "parking": "【首選】東京都廳第一本廳舍地下停車場（08:00–22:00）：首 1h ¥300，其後 ¥150/30分（平過百貨公司一半！）。",
+        "driveToNext": "🚗 自駕約 5–8 分鐘 ➔ 返回 APA 西新宿五丁目酒店休息",
+        "elderFood": "🍱 【晚餐】新宿西口「和幸」炸豬排定食（全熟香脆炸豬排、高麗菜絲、熱味噌湯同白飯，可無限添飯湯）。",
+        "elderSpotInfo": "【景點亮點】乘高速電梯直達「東京都廳 45 樓展望室」（完全免費、室內暖氣、有座位），高空飽覽新宿摩天大樓璀璨夜景。"
+      }
+    ],
+    "checkIn": "15:00 起",
+    "checkOut": "12/28 10:00 前"
+  },
+  {
+    "dayId": "day6",
+    "dayLabel": "Day 6｜12月26日（週六）",
+    "routeTitle": "銀座伊東屋 → 日本橋西川訂製枕頭 → かに道楽蟹宴",
+    "hotelName": "APA酒店及度假村〈西新宿五丁目駅前タワー〉（第 2 晚）",
+    "hotelAddr": "〒151-0071 東京都渋谷区本町3-14-1",
+    "hotelTel": "03-5304-7011",
+    "elderSummary": "第六日朝早可以瞓到自然醒（或者去銀座行 12 層文具店、頂樓空中花園同食滑溜稻庭烏龍麵）。下午 3 點去日本橋西川專門店度身訂造健康枕頭，夜晚 6 點半行去酒店隔離嘅「蟹道樂」食全熟蟹大餐（烤蟹腳、蟹釜飯）。",
+    "activities": [
+      {
+        "id": "d6_1",
+        "time": "11:30 – 14:30",
+        "elderTime": "朝早 11 點半（或瞓到自然醒）",
+        "title": "銀座 伊東屋本店（G.Itoya）＆ GINZA SIX 屋頂花園（或西新宿休整備案）",
+        "brief": "朝聖 12 層頂級文具殿堂伊東屋，午餐食皇室御用「佐藤養助」稻庭烏龍麵。",
+        "tags": [
+          "stationery",
+          "comfort",
+          "shop"
+        ],
+        "comfortNote": "🌿 乘電梯直達 GINZA SIX 頂層空中花園免費散步睇東京鐵塔；若長輩想瞓晏啲，可啟動備案於西新宿午膳後 14:20 直去日本橋。",
+        "shoppingSpots": [
+          {
+            "type": "stationery",
+            "badge": "✒️ 文具聖地",
+            "text": "銀座 伊東屋 本店 G.Itoya（銀座 2-7-15）：12 層樓頂級鋼筆、和紙、手帳、旅行小物及精緻禮品（可免稅）。"
+          },
+          {
+            "type": "stationery",
+            "badge": "🛍️ 生活美學",
+            "text": "GINZA SIX 6F「蔦屋書店 (Tsutaya Books)」：藝術畫冊、限定聯名文具與工藝品。"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：銀座伊東屋本店 ＋ GINZA SIX 屋頂花園 ＋ 佐藤養助烏龍麵",
+          "detail": "停泊 GINZA SIX 地下停車場，步行 4 分鐘逛伊東屋，午膳食滑溜細烏龍麵配熱天婦羅。",
+          "mapcode": "737 077*12",
+          "tel": "03-6891-3390",
+          "addr": "〒104-0061 東京都中央区銀座6-10-1",
+          "elderLabel": "首選：銀座伊東屋文具店 ＋ GINZA SIX 頂樓花園 ＋ 佐藤養助烏龍麵"
+        },
+        "choiceB": {
+          "label": "備案：西新宿充份休整備案（14:20 直駛日本橋）",
+          "detail": "長輩瞓到自然醒，喺西新宿食完晏晝飯先直接揸車去日本橋西川做枕頭。",
+          "mapcode": "737 228*41",
+          "tel": "03-3242-0010",
+          "addr": "〒103-0022 東京都中央区日本橋室町2-2-1",
+          "elderLabel": "備案：西新宿瞓到自然醒休整備案（下午 2:20 直去日本橋做枕頭）"
+        },
+        "nav": {
+          "name": "銀座 伊東屋 本店（G.Itoya）",
+          "addr": "〒104-0061 東京都中央区銀座2-7-15",
+          "tel": "03-3561-8311",
+          "mapcode": "737 108*21",
+          "voucher": "佐藤養助 銀座6丁目店 MapCode：737 077*22"
+        },
+        "parking": "【首選】GINZA SIX 地下停車場（420 台，限高 2.1m，電話 03-6891-3390）：30分 ¥300，館內滿 ¥3,000 免費 1h、滿 ¥10,000 免費 2h。",
+        "driveToNext": "🚗 自駕約 8–10 分鐘（中央通り，約 2.5 km）➔ 前往日本橋西川本店",
+        "elderFood": "🍜 【午餐】首選食銀座皇室御用「佐藤養助」稻庭烏龍麵（滑溜幼細熱湯烏龍麵配香脆天婦羅）；若選休息備案則於西新宿食午飯。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 銀座「伊東屋本店」12 層文具殿堂 ＋「GINZA SIX 頂樓空中花園」（免費坐著賞景）；2️⃣ 長輩瞓到自然醒，喺西新宿休整備案，下午 2 點 20 分先出發去日本橋。"
+      },
+      {
+        "id": "d6_2",
+        "time": "15:00 – 17:00",
+        "elderTime": "下午 3 點正",
+        "title": "日本橋 西川 本店（專業量身訂製枕頭體驗）＆ COREDO 室町順遊",
+        "brief": "15:00 L**** Y** L***（NEwIYyCJF）｜16:00 C*** Y** K***（I2ew6Vytw）",
+        "tags": [
+          "booked",
+          "comfort",
+          "shop"
+        ],
+        "comfortNote": "🛌 全程坐著及試躺測量肩頸弧度，非常舒適寫意；等候期間可逛旁邊 COREDO 室町買茅乃舍高湯包及和菓子。",
+        "nav": {
+          "name": "日本橋 西川 本店",
+          "addr": "〒103-0022 東京都中央区日本橋室町1-5-3 福島ビル1F",
+          "tel": "03-3271-5531",
+          "mapcode": "737 198*77",
+          "voucher": "15:00 預約號：NEwIYyCJF｜16:00 預約號：I2ew6Vytw"
+        },
+        "parking": "【首選】コレド室町（COREDO 室町）地下停車場（步行 2 分鐘，電話 03-3242-0010，MapCode 737 228*41）：30分 ¥250，消費滿 ¥3,000 免費 1h、滿 ¥6,000 免費 2h。",
+        "driveToNext": "🚗 自駕約 25–30 分鐘（首都高都心環狀線→新宿線，約 11 km）➔ 返酒店泊車步行去蟹道樂",
+        "elderFood": "🍵 COREDO 室町商場內有多間日式茶屋（可飲抹茶、食和菓子）及「茅乃舍」高湯試飲。",
+        "elderSpotInfo": "【已預約體驗】日本橋西川百年寢具本店，由專業睡眠顧問幫兩位度身測量肩頸弧度、試躺訂製專屬健康枕頭（全程坐著及試躺，非常寫意）。"
+      },
+      {
+        "id": "d6_3",
+        "time": "18:30",
+        "elderTime": "夜晚 6 點半",
+        "title": "晚餐：かに道楽 西新宿5丁目店（全熟蟹道樂晚宴）",
+        "brief": "已訂位 2 名｜已申請普通餐桌椅或掘炬燵，全程全熟蟹料理！",
+        "tags": [
+          "booked",
+          "comfort"
+        ],
+        "comfortNote": "🦀 返酒店泊好車後步行僅 2–3 分鐘即達餐廳，不用跪坐榻榻米，享用烤蟹腳、蟹釜飯、蟹茶碗蒸等全熟美食。",
+        "nav": {
+          "name": "かに道楽 西新宿5丁目店",
+          "addr": "〒160-0023 東京都新宿区西新宿5-25-11",
+          "tel": "03-3375-5252",
+          "mapcode": "736 135*62",
+          "voucher": "電話預約 2 名（L**** Y** L***）｜已要求普通餐桌椅/掘炬燵座位"
+        },
+        "parking": "【首選】車輛已泊於 APA 酒店或周邊過夜停車場，步行 2 分鐘即達（免額外泊車費 ¥0）。",
+        "driveToNext": "🚶 餐後步行 2–3 分鐘即返 APA 西新宿五丁目酒店休息",
+        "elderFood": "🦀 【晚餐】かに道楽 西新宿5丁目店（全熟蟹料理晚宴：炭烤蟹腳、蟹肉釜飯、蟹肉茶碗蒸、蟹肉天婦羅，完全不食生蟹）。",
+        "elderSpotInfo": "返酒店泊好車後步行 2 分鐘即達餐廳，已預訂普通餐桌椅或掘炬燵座位，食完輕鬆散步返房。"
+      }
+    ],
+    "checkIn": "已入住（續住第 2 晚）",
+    "checkOut": "12/28 10:00 前"
+  },
+  {
+    "dayId": "day7",
+    "dayLabel": "Day 7｜12月27日（週日）",
+    "routeTitle": "SMALL WORLDS 微縮世界 → 有明花園 AEON → 永旺東雲店",
+    "hotelName": "APA酒店及度假村〈西新宿五丁目駅前タワー〉（最後 1 晚）",
+    "hotelAddr": "〒151-0071 東京都渋谷区本町3-14-1",
+    "hotelTel": "03-5304-7011",
+    "elderSummary": "第七日朝早去全室內暖氣嘅微縮世界博物館睇精緻小人國，中午去有明花園商場食京鼎樓小籠包或天丼。下午去豐洲千客萬來 8 樓浸免費足湯睇彩虹大橋、食甜玉子燒同烤鰻魚串，再去永旺東雲超市買齊手信。",
+    "activities": [
+      {
+        "id": "d7_1",
+        "time": "10:00 – 12:30",
+        "elderTime": "朝早 10 點正",
+        "title": "SMALL WORLDS TOKYO（微縮世界博物館）",
+        "brief": "Klook 憑證 1P2Q2YG9SV8L｜全室內暖氣無風雪，多處設長者休息沙發。",
+        "tags": [
+          "booked",
+          "comfort",
+          "toy"
+        ],
+        "comfortNote": "⚠️ 入場畫面必須交由職員向右滑動核銷，切勿自行滑動！館內設有多張沙發椅及無障礙電梯。",
+        "nav": {
+          "name": "SMALL WORLDS TOKYO",
+          "addr": "〒135-0063 東京都江東区有明1-3-33",
+          "tel": "03-5843-8660",
+          "mapcode": "735 366*55",
+          "voucher": "Klook 憑證：1P2Q2YG9SV8L｜代理商預訂號：QBT519213"
+        },
+        "parking": "【首選】NPD 東京有明パーキング（步行 3 分鐘，平面 100 台，電話 0120-572-105，MapCode 735 367*82）：30分 ¥400，週日當日上限 ¥2,800。",
+        "driveToNext": "🚗 自駕約 3–5 分鐘（約 1.2 km）➔ 前往 AEON STYLE 有明花園",
+        "elderFood": "☕ 館內設有景觀咖啡座，逛累隨時可坐低飲熱飲休息。",
+        "elderSpotInfo": "【景點亮點】全室內暖氣微縮世界博物館，睇精緻會郁嘅小人國城市、機場飛機起降同動漫場景，多處設長者休息沙發（注意入場票由職員滑動核銷）。"
+      },
+      {
+        "id": "d7_2",
+        "time": "12:45 – 15:30",
+        "elderTime": "中午 12 點 45 分",
+        "title": "AEON STYLE 有明花園（Ariake Garden）午餐 ＆ 購物",
+        "brief": "車程 3 分鐘｜首 1 小時免費，滿 ¥4,000 免費 3 小時，5F 寬敞餐廳街。",
+        "tags": [
+          "shop",
+          "comfort",
+          "ichiban",
+          "toy",
+          "stationery"
+        ],
+        "comfortNote": "🍽️ 5 樓美食街與餐廳區座位極寬敞（京鼎樓小籠包、利久牛舌、金子半之助天丼），亦有露天空中花園可坐著休息。",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 一番賞/玩具",
+            "text": "有明花園 4F「Kid's US.LAND / 玩具文具專區」＆ 2F「丸善書店」文具部：環境寬敞不擁擠，適合慢慢挑選。"
+          }
+        ],
+        "nav": {
+          "name": "イオンスタイル有明ガーデン",
+          "addr": "〒135-0063 東京都江東区有明2-1-8",
+          "tel": "03-6380-7500",
+          "mapcode": "735 397*41",
+          "voucher": "首 1 小時免費｜滿 ¥2,000 免費 2h、滿 ¥4,000 免費 3h、滿 ¥6,000 免費 4h"
+        },
+        "parking": "【首選】住友不動産有明ガーデン立體停車場（1,900 台，限高 2.1m）：首 1 小時無條件免費，按消費累積折抵最高 5 小時免費。",
+        "driveToNext": "🚗 自駕約 5–8 分鐘（約 2.5 km）➔ 前往永旺東雲店／豐洲千客萬來",
+        "elderFood": "🥟 【午餐】有明花園 5 樓寬敞餐廳街（全熟美食）：「京鼎樓」熱騰騰小籠包炒飯、「利久」炭烤牛舌或「金子半之助」天丼。",
+        "elderSpotInfo": "商場空間極寬闊不擁擠，2 樓有「丸善書店」文具區，頂樓有露天花園可散步休息。"
+      },
+      {
+        "id": "d7_3",
+        "time": "15:30 – 18:30",
+        "elderTime": "下午 3 點半",
+        "title": "永旺東雲店免稅掃貨 ＆ 豐洲千客萬來 8F 免費足湯（或台場高達）",
+        "brief": "永旺東雲店藥妝零食一站式退稅（至 21:00）；千客萬來頂樓免費足湯看海景。",
+        "tags": [
+          "shop",
+          "comfort",
+          "toy",
+          "ichiban"
+        ],
+        "comfortNote": "♨️ 豐洲千客萬來乘電梯直達 8 樓「千客萬來足湯庭園」，免費邊浸暖腳邊遠眺彩虹大橋，長輩最愛！小吃推薦丸武現煎甜玉子燒串（全熟非腥炒蛋）及現烤鰻魚串。",
+        "shoppingSpots": [
+          {
+            "type": "toy",
+            "badge": "🤖 高達/玩具",
+            "text": "台場 DiverCity Tokyo 7F「THE GUNDAM BASE TOKYO 高達基地」＆ 5F 玩具店：朝聖巨型獨角獸高達立像及限定模型！"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：永旺 東雲店免稅掃貨 ＋ 豐洲千客萬來 8F 免費足湯",
+          "detail": "東雲店買齊藥妝零食（滿 ¥2,000 免費泊 2h），再去千客萬來浸免費足湯及食熟食小吃。",
+          "mapcode": "735 488*66",
+          "tel": "03-3536-9300",
+          "addr": "〒135-0062 東京都江東区東雲1-9-10",
+          "elderLabel": "首選：永旺東雲免稅掃貨 ＋ 豐洲千客萬來 8 樓免費足湯睇海景"
+        },
+        "choiceB": {
+          "label": "備選：台場 DiverCity Tokyo ＆ 台場海濱公園",
+          "detail": "戶外廣場看獨角獸高達立像變身秀，逛商場及遠眺自由女神像。",
+          "mapcode": "735 334*41",
+          "tel": "03-6380-7800",
+          "addr": "〒135-0064 東京都江東区青海1-1-10",
+          "elderLabel": "備選：台場 DiverCity 看巨型高達立像 ＆ 台場海濱公園"
+        },
+        "nav": {
+          "name": "イオン東雲店（永旺東雲店）",
+          "addr": "〒135-0062 東京都江東区東雲1-9-10",
+          "tel": "03-3536-9300",
+          "mapcode": "735 488*66",
+          "voucher": "豐洲千客萬來 MapCode：735 485*74（消費滿 ¥2,000 免費 2h）"
+        },
+        "parking": "【首選】AEON 東雲店 1F／屋頂停車場（限高 2.3m）：首 1h 免費，滿 ¥2,000 共免費 2h、滿 ¥3,000 共免費 3h。",
+        "driveToNext": "🚗 自駕約 25–30 分鐘（首都高台場線→新宿線，約 16 km）➔ 返回 APA 西新宿五丁目酒店",
+        "elderFood": "🍢 【下午茶／晚餐】豐洲千客萬來美食街：丸武現煎甜玉子燒串（香甜全熟不腥）、炭烤鰻魚串、海鮮燒烤，或於永旺東雲熟食區選購。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 永旺東雲店一站式免稅買齊藥妝零食 ＋「豐洲千客萬來 8 樓免費足湯庭園」（免費邊浸暖腳邊睇彩虹大橋海景）；2️⃣ 台場 DiverCity 睇巨型獨角獸高達立像。"
+      }
+    ],
+    "checkIn": "已入住（續住第 3 晚）",
+    "checkOut": "12/28 10:00 前"
+  },
+  {
+    "dayId": "day8",
+    "dayLabel": "Day 8｜12月28日（週一）",
+    "routeTitle": "永旺夢樂城成田最後衝刺 → 成田機場還車返港",
+    "hotelName": "溫馨的家（香港 HKG）",
+    "hotelAddr": "CX521 16:50 起飛 → 21:10 抵港",
+    "hotelTel": "",
+    "elderSummary": "第八日朝早 10 點前退房揸車去成田機場隔離嘅永旺夢樂城，食大戶屋或炸豬排午飯，買埋日本新鮮士多啤梨同手信直接放入車尾箱，下午 1 點 45 分還車搭接駁車去機場返香港。",
+    "activities": [
+      {
+        "id": "d8_1",
+        "time": "09:30（10:00 前 Check-out）– 13:15",
+        "elderTime": "朝早 9 點半（10 點前退房）",
+        "title": "西新宿退房（Check-out 10:00 前）→ 永旺夢樂城成田午餐採購",
+        "brief": "距機場僅 15 分鐘｜首 3 小時免費泊車，買士多啤梨、白色戀人及食飽再登機。",
+        "tags": [
+          "shop",
+          "comfort",
+          "donki",
+          "ichiban"
+        ],
+        "comfortNote": "🍓 商場內大戶屋、和幸炸豬排全熟定食豐富；買完日本新鮮士多啤梨及手信直接放入車尾箱，不用手提！",
+        "shoppingSpots": [
+          {
+            "type": "ichiban",
+            "badge": "🎯 最後抽獎",
+            "text": "AEON MALL 成田 2F「Hobby Zone / 玩具區」：登機前最後一次抽一番賞與買精品文具！"
+          },
+          {
+            "type": "donki",
+            "badge": "🐧 順路補貨",
+            "text": "MEGA Don Quijote 成田店（成田市ウイング土屋 82，就在 AEON 成田正對面！）：萬一有漏買藥妝零食過對面馬路即刻買齊！"
+          }
+        ],
+        "hasChoice": true,
+        "choiceA": {
+          "label": "首選：永旺夢樂城 成田（首 3 小時免費泊車・距機場 15 分鐘）",
+          "detail": "大戶屋／和幸午餐，採購生果及伴手禮打包入車尾箱。",
+          "mapcode": "137 640 482*55",
+          "tel": "0476-23-8282",
+          "addr": "〒286-0029 千葉県成田市ウイング土屋24",
+          "elderLabel": "首選：永旺夢樂城成田（食午飯＋買士多啤梨手信，距機場 15 分鐘）"
+        },
+        "choiceB": {
+          "label": "備案：酒酒井 PA（下行）休息站（市區塞車備案）",
+          "detail": "若遇東京市區塞車，取消商場改於高速公路休息站快速食熱烏龍麵後直駛機場。",
+          "mapcode": "137 485 112*66",
+          "tel": "043-496-0115",
+          "addr": "〒285-0913 千葉県印旛郡酒々井町墨1420-1",
+          "elderLabel": "備案：酒酒井 PA 休息站（如遇市區塞車，快速食熱烏龍麵直去機場）"
+        },
+        "nav": {
+          "name": "イオンモール成田（永旺夢樂城成田）",
+          "addr": "〒286-0029 千葉県成田市ウイング土屋24",
+          "tel": "0476-23-8282",
+          "mapcode": "137 640 482*55",
+          "voucher": "首 3 小時免費（滿 ¥1,000 加送 2h 共 5h 免費）"
+        },
+        "parking": "【首選】AEON MALL 成田大型平面／立體停車場（4,000 台）：首 3 小時完全免費（¥0）。",
+        "driveToNext": "🚗 自駕約 12–15 分鐘（先入滿 Regular 油，約 7 km）➔ 前往成田機場營業所還車",
+        "elderFood": "🍱 【午餐】永旺夢樂城成田餐廳街：「大戶屋」日式家庭料理定食或「和幸」炸豬排定食；並可購買日本新鮮士多啤梨及手信放入車尾箱。",
+        "elderSpotInfo": "【兩個選擇任揀】1️⃣ 距離成田機場僅 15 分鐘嘅「永旺夢樂城成田」食飽行街做最後衝刺；2️⃣ 如遇市區塞車，改於高速公路「酒酒井 PA」食熱烏龍麵後直去機場。"
+      },
+      {
+        "id": "d8_2",
+        "time": "13:30 – 14:00",
+        "elderTime": "下午 1 點半",
+        "title": "周邊油站入滿 Regular 油 → Nippon Rent-A-Car 成田營業所還車",
+        "brief": "建議 13:45 抵達驗車（保留入油收據），乘免費接駁車直達 T2 3F 出發大廳。",
+        "tags": [
+          "booked"
+        ],
+        "comfortNote": "⛽ 先於營業所旁「ENEOS 成田空港前 SS」入滿 Regular 汽油並保留收據，還車後免費專車直送航廈門口。",
+        "nav": {
+          "name": "ニッポンレンタカー 成田空港営業所",
+          "addr": "〒282-0004 千葉県成田市古込字込前154-4",
+          "tel": "050-1712-2770",
+          "mapcode": "137 644 745*11",
+          "voucher": "ENEOS 成田空港前 SS 油站 MapCode：137 644 652*44"
+        },
+        "parking": "營業所還車檢查區免費（¥0）。",
+        "driveToNext": "🚐 乘租車公司免費接駁車約 10 分鐘 ➔ 成田機場第 2 航廈出發大廳",
+        "elderFood": "💧 還車後乘接駁車直達機場航廈，可於候機室享用茶點。",
+        "elderSpotInfo": "先於旁邊油站入滿汽油，13:45 抵達營業所交還車輛，搭免費接駁專車 10 分鐘直達成田第 2 航廈。"
+      },
+      {
+        "id": "d8_3",
+        "time": "16:50 – 21:10",
+        "elderTime": "下午 4 點 50 分起飛",
+        "title": "國泰航空 CX521 返回香港國際機場 (HKG)",
+        "brief": "辦理行李托運及退稅手續，21:10 平安抵港，圓滿結束 8 天之旅！",
+        "tags": [
+          "comfort"
+        ],
+        "comfortNote": "✈️ 建議提前於 14:15 前抵達 T2 櫃檯托運行李，預留充足時間過關及休息。",
+        "nav": {
+          "name": "成田国際空港 第2旅客ターミナル",
+          "addr": "〒282-0004 千葉県成田市古込1-1",
+          "tel": "0476-34-8000",
+          "mapcode": "137 643 324*66",
+          "voucher": "國泰 CX521｜16:50 NRT → 21:10 HKG"
+        },
+        "parking": "無自駕泊車需求。",
+        "driveToNext": "✈️ 飛行約 5 小時 20 分 ➔ 21:10 平安抵達香港國際機場 (HKG)",
+        "elderFood": "✈️ 機上享用國泰航空晚餐（已安排熱騰騰熟食飛機餐）。",
+        "elderSpotInfo": "16:50 起飛，21:10 平安返抵香港國際機場，圓滿結束 8 日冬日自駕之旅！"
+      }
+    ],
+    "checkIn": "—",
+    "checkOut": "10:00 前退房"
+  }
+];
+
+const jpPhrases = [
+  {
+    "highlight": true,
+    "cat": "🅿️ 酒店滿車／無專用車位備用（請櫃檯圈出附近最高上限停車場）",
+    "zh": "【滿車救星】你好，請問酒店附近有沒有設「24小時最高上限（最大料金）」的平地或大型投幣停車場？可以請你在地圖上圈出來給我們嗎？",
+    "jp": "すみません、ホテルの近くで「24時間最大料金」があるコインパーキング（または提携駐車場）はありますか？地図で場所を丸で囲んで教えていただけますか？",
+    "kana": "すみません、ホテルの ちかくで「にじゅうよじかん さいだいりょうきん」が ある コインパーキング（または ていけいちゅうしゃじょう）は ありますか？ ちずで ばしょを まるで かこんで おしえて いただけますか？",
+    "staffReply": false
+  },
+  {
+    "highlight": true,
+    "cat": "🅿️ 酒店停車場專用（出入次數與收費查詢）",
+    "zh": "【必問】請問住客停車費付一次後，入住期間可以自由進出多次嗎？還是每次開車出去都要重新收費？",
+    "jp": "宿泊者の駐車料金は、一度支払えば滞在中は何度でも自由に出し入れできますか？それとも、出庫するたびに毎回料金がかかりますか？",
+    "kana": "しゅくはくしゃの ちゅうしゃりょうきんは、いちど しはらえば たいざいちゅうは なんどでも じゆうに だしいれ できますか？ それとも、しゅっこ するたびに まいかい りょうきんが かかりますか？",
+    "staffReply": true
+  },
+  {
+    "highlight": true,
+    "cat": "🍽️ 餐廳點餐避雷（全熟食＋走生蛋/半熟蛋＋普通餐桌椅）",
+    "zh": "我們不吃刺身生魚，所有食物（包括蛋類）請完全煮熟，不要生蛋或半熟蛋。另外有長輩同行，請安排普通餐桌椅或掘炬燵座位。",
+    "jp": "刺身や生魚は食べられませんので、卵料理も含めてすべて完全に火を通してください（生卵・半熟卵抜きでお願いします）。また、高齢者が一緒のため、テーブル席または掘りごたつ席をお願いします。",
+    "kana": "さしみや なまざかなは たべられませんので、たまごりょうりも ふくめて すべて かんぜんに ひを とおしてください（なまたまご・はんじゅくたまご ぬきで おねがいします）。また、こうれいしゃが いっしょのため、テーブルせき または ほりごたつせきを おねがいします。",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "🎯 玩具店／書店／便利店抽一番賞專用",
+    "zh": "你好，我想抽一番賞（請給我 2 張抽獎券）。請問現在還剩下哪些大獎（A賞／B賞）？",
+    "jp": "すみません、一番くじを2回引きたいです。今、上位賞（A賞・B賞など）はまだ残っていますか？",
+    "kana": "すみません、いちばんくじを にかい ひきたいです。いま、じょういしょう（Aしょう・Bしょう など）は まだ のこっていますか？",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "🅿️ 商場餐廳消費折抵停車費",
+    "zh": "我們有開車停在停車場，請問這張收據可以辦理停車費折抵優惠嗎？",
+    "jp": "駐車場に車を停めています。このレシートで駐車料金の割引サービスを受けられますか？",
+    "kana": "ちゅうしゃじょうに くるまを とめています。このレシートで ちゅうしゃりょうきんの わりびきサービスを うけられますか？",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "👴 景點購票（65歲以上長者半價優惠）",
+    "zh": "一位普通成人，一位 65 歲以上長者，這是長者的護照。",
+    "jp": "大人1枚と、65歳以上のシニア1枚をお願いします。こちらがパスポートです。",
+    "kana": "おとな いちまいと、ろくじゅうごさい いじょうの シニア いちまいを おねがいします。こちらが パスポートです。",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "⛽ 還車前加油站（入滿 Regular 汽油＋索取收據）",
+    "zh": "請幫我加滿 Regular（普通無鉛汽油），並請給我收據（還車確認用）。",
+    "jp": "レギュラーガソリンを満タンでお願いします。レンタカー返却に必要なので、レシート（領収書）をください。",
+    "kana": "レギュラーガソリンを マンタンで おねがいします。レンタカー へんきゃくに ひつようなので、レシート（りょうしゅうしょ）を ください。",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "🏨 酒店 Check-in ＆ 登記車牌",
+    "zh": "你好，我有預訂今天入住的房間，名字是 L**** Y** L***。另外我們有開車過來，車牌號碼是……",
+    "jp": "こんにちは、本日予約している L**** Y** L***（リョン イー リン）です。車で来ましたが、駐車場の手続きをお願いします。",
+    "kana": "こんにちは、ほんじつ よやくしている リョン イー リン です。くるまで きましたが、ちゅうしゃじょうの てつづきを おねがいします。",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "🛍️ 藥妝／商場免稅退稅（Tax-Free）",
+    "zh": "請問這筆消費可以辦理免稅（Tax-Free）嗎？這是我們的護照。",
+    "jp": "こちらは免税（タックスフリー）の手続きができますか？パスポートはこちらです。",
+    "kana": "こちらは めんぜい（タックスフリー）の てつづきが できますか？ パスポートは こちらです。",
+    "staffReply": false
+  },
+  {
+    "highlight": false,
+    "cat": "🏠 SMALL WORLDS 電子門票核銷",
+    "zh": "這是電子門票，麻煩工作人員幫我們滑動畫面核銷入場。",
+    "jp": "こちらが電子チケットです。スタッフの方で画面をスライドして受付をお願いします。",
+    "kana": "こちらが でんしチケットです。スタッフのかたで がめんを スライドして うけつけを おねがいします。",
+    "staffReply": false
+  }
+];
+
+// ================= 狀態管理 (LocalStorage) =================
+let completedIds = JSON.parse(localStorage.getItem('jp2026_completed') || '[]');
+let selectedChoices = JSON.parse(localStorage.getItem('jp2026_selectedChoices') || '{}');
+let savedFontSize = parseInt(localStorage.getItem('jp2026_fontSize') || '17', 10);
+let currentTagFilter = 'all';
+let currentDayView = 'all';
+let timerInterval = null;
+let timerEndTimestamp = parseInt(localStorage.getItem('jp2026_timerEnd') || '0', 10);
+
+function saveCompleted() {
+  localStorage.setItem('jp2026_completed', JSON.stringify(completedIds));
+}
+
+// 字體大小調整功能
+function setFontSize(px, btn) {
+  document.documentElement.style.setProperty('--base-font', px + 'px');
+  localStorage.setItem('jp2026_fontSize', px.toString());
+  document.querySelectorAll('.font-sizer .font-btn').forEach(b => b.classList.remove('active'));
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const target = document.getElementById('fs_' + px);
+    if (target) target.classList.add('active');
+  }
+  const labelMap = { 15: '偏細 (15px)', 17: '標準 (17px)', 20: '大字體 (20px)', 23: '超大字體 (23px)' };
+  if (btn) showToast('🔠 字體已調校為：' + (labelMap[px] || px + 'px'));
+}
+
+// ================= 渲染每日行程 =================
+function renderItinerary() {
+  const container = document.getElementById('itineraryContainer');
+  container.innerHTML = '';
+
+  // 1. 「全部 8 日」精簡總覽模式（簡介不囉嗦，一點即入當日詳情）
+  if (currentDayView === 'all') {
+    const overviewIntro = document.createElement('div');
+    overviewIntro.style.cssText = 'margin-bottom:10px; padding:9px 12px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:12px; font-size:0.86rem; color:#1e3a8a; font-weight:800; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;';
+    overviewIntro.innerHTML = `
+      <span>📋 8 日行程精簡總覽（點擊上方 D1–D8 或下方按鈕查看當日詳細時間與導航）</span>
+    `;
+    container.appendChild(overviewIntro);
+
+    itineraryData.forEach((day, dIdx) => {
+      const doneCount = day.activities.filter(a => completedIds.includes(a.id)).length;
+      const totalCount = day.activities.length;
+      // 精簡時間軸點列（只列時間＋簡短標題，唔囉嗦）
+      const shortStops = day.activities.map(a => {
+        const shortTime = a.time.split('（')[0].split('–')[0].trim();
+        return `<span style="display:inline-block; background:#f1f5f9; padding:2px 7px; border-radius:6px; font-size:0.8rem; margin:2px 4px 2px 0; color:#334155;"><b>${shortTime}</b> ${a.title.split('（')[0]}</span>`;
+      }).join('');
+
+      const card = document.createElement('div');
+      card.className = 'day-header-card';
+      card.style.cssText = 'margin-bottom:10px; padding:12px 14px; cursor:pointer;';
+      card.onclick = (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        selectDayFromTop(day.dayId, document.getElementById('dp_' + day.dayId));
+      };
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div>
+            <span class="day-badge">${day.dayLabel}</span>
+            <span style="font-size:0.76rem; font-weight:800; color:${doneCount === totalCount ? '#15803d' : '#64748b'}; margin-left:6px;">(${doneCount}/${totalCount} 完成)</span>
+            <h3 class="day-main-title" style="font-size:1.06rem; margin-top:2px;">${day.routeTitle}</h3>
+          </div>
+          <button class="t-btn start" style="padding:6px 11px; font-size:0.82rem; flex-shrink:0;" onclick="selectDayFromTop('${day.dayId}', document.getElementById('dp_${day.dayId}'))">查看詳情 ➔</button>
+        </div>
+        <div style="margin-top:6px;">${shortStops}</div>
+        <div style="margin-top:6px; font-size:0.82rem; color:var(--text-sub); display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px;">
+          <span>🏨 <b>住宿：</b>${day.hotelName.split('（')[0]}</span>
+          <span>🔑 In ${day.checkIn} ｜ 🧳 Out ${day.checkOut}</span>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    updateNextUpBanner();
+    return;
+  }
+
+  // 2. 單日詳細模式（Day 1 ~ Day 8）
+  const daysToRender = itineraryData.filter(d => d.dayId === currentDayView);
+  daysToRender.forEach((day) => {
+    const dIdx = itineraryData.findIndex(x => x.dayId === day.dayId);
+    const dayDiv = document.createElement('div');
+    dayDiv.className = 'day-section';
+    dayDiv.id = day.dayId;
+
+    let actsHtml = '';
+    day.activities.forEach(act => {
+      const isDone = completedIds.includes(act.id);
+      const tagsAttr = (act.tags || []).join(',');
+
+      let badgesHtml = '';
+      if (act.tags.includes('booked')) badgesHtml += `<span class="tag-pill tag-booked">🎫 已預約</span>`;
+      if (act.tags.includes('comfort')) badgesHtml += `<span class="tag-pill tag-comfort">💺 長輩友好</span>`;
+      if (act.tags.includes('ichiban')) badgesHtml += `<span class="tag-pill tag-ichiban">🎯 一番賞</span>`;
+      if (act.tags.includes('donki')) badgesHtml += `<span class="tag-pill tag-shop">🐧 Donki</span>`;
+      if (act.tags.includes('stationery')) badgesHtml += `<span class="tag-pill tag-shop">✒️ 文具</span>`;
+      if (act.tags.includes('toy')) badgesHtml += `<span class="tag-pill tag-shop">🧸 玩具</span>`;
+
+      let choiceHtml = '';
+      if (act.hasChoice) {
+        const picked = selectedChoices[act.id] || 'both';
+        const showA = (picked === 'both' || picked === 'A');
+        const showB = (picked === 'both' || picked === 'B');
+        const statusText = picked === 'both'
+          ? '👀 請一次過比較以下兩個選項，再撳掣揀選：'
+          : (picked === 'A' ? '✅ 已揀選：1️⃣ 選項 1（已隱藏選項 2）' : '✅ 已揀選：2️⃣ 選項 2（已隱藏選項 1）');
+        const resetBtnHtml = picked !== 'both'
+          ? `<button class="switch-choice-btn" onclick="selectChoice('${act.id}', 'both')">🔄 顯示全部兩個選項重新比較</button>`
+          : '';
+
+        choiceHtml = `
+          <div class="choice-switch-bar" id="choiceBar_${act.id}">
+            <span class="choice-label" id="label_${act.id}">${statusText}</span>
+            ${resetBtnHtml}
+          </div>
+          <div id="paneA_${act.id}" class="choice-pane ${showA ? '' : 'hidden'}" style="margin-top:8px; padding:10px 12px; background:${picked === 'A' ? '#f0fdf4' : '#f8fafc'}; border:${picked === 'A' ? '2px solid #22c55e' : '1.5px solid #cbd5e1'}; border-radius:10px; font-size:0.92rem; color:var(--text-main);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:200px;">
+                <b>1️⃣ 選項 1｜${act.choiceA.elderLabel || act.choiceA.label}</b><br>
+                <span style="color:var(--text-sub);">${act.choiceA.detail}</span>
+              </div>
+              ${picked === 'both' ? `<button class="t-btn start" style="padding:6px 12px; font-size:0.86rem; flex-shrink:0;" onclick="selectChoice('${act.id}', 'A')">✅ 揀選 1️⃣ 選項 1</button>` : `<span style="background:#16a34a; color:#fff; padding:3px 9px; border-radius:6px; font-size:0.78rem; font-weight:900;">已選定</span>`}
+            </div>
+          </div>
+          <div id="paneB_${act.id}" class="choice-pane ${showB ? '' : 'hidden'}" style="margin-top:8px; padding:10px 12px; background:${picked === 'B' ? '#f0fdf4' : '#fffbeb'}; border:${picked === 'B' ? '2px solid #22c55e' : '1.5px solid #fde68a'}; border-radius:10px; font-size:0.92rem; color:${picked === 'B' ? 'var(--text-main)' : '#78350f'};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div style="flex:1; min-width:200px;">
+                <b>2️⃣ 選項 2｜${act.choiceB.elderLabel || act.choiceB.label}</b><br>
+                <span>${act.choiceB.detail}</span>
+              </div>
+              ${picked === 'both' ? `<button class="t-btn start" style="padding:6px 12px; font-size:0.86rem; flex-shrink:0;" onclick="selectChoice('${act.id}', 'B')">✅ 揀選 2️⃣ 選項 2</button>` : `<span style="background:#16a34a; color:#fff; padding:3px 9px; border-radius:6px; font-size:0.78rem; font-weight:900;">已選定</span>`}
+            </div>
+            <div class="tech-only" style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(0,0,0,0.1); font-size:0.84rem;">
+              📍 選項 2 MapCode：<code>${act.choiceB.mapcode}</code> ｜ 電話：<code>${act.choiceB.tel}</code>
+              <div class="action-btn-row">
+                <button class="act-link-btn copy" onclick="copyText('${act.choiceB.mapcode}')">📋 複製選項 2 MapCode</button>
+                <a class="act-link-btn map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.choiceB.addr)}">🗺️ 開啟選項 2 地圖</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      let shopHtml = '';
+      if (act.shoppingSpots && act.shoppingSpots.length > 0) {
+        shopHtml = `<div class="shopping-spot-box tech-only"><div class="shopping-spot-title">🛍️ 順路逛街・一番賞・Donki・文具玩具亮點</div>`;
+        act.shoppingSpots.forEach(sp => {
+          const bClass = sp.type === 'ichiban' ? 'b-ichiban' : sp.type === 'donki' ? 'b-donki' : sp.type === 'stationery' ? 'b-stationery' : 'b-toy';
+          shopHtml += `<div class="spot-item"><span class="spot-badge ${bClass}">${sp.badge}</span>${sp.text}</div>`;
+        });
+        shopHtml += `</div>`;
+      }
+
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(act.nav.name + ' ' + act.nav.addr)}`;
+
+      // 外顯的「往下一站車程時間」條（永不折疊）
+      const driveNextHtml = act.driveToNext ? `
+        <div class="drive-next-connector">
+          <span>${act.driveToNext}</span>
+        </div>
+      ` : '';
+
+      actsHtml += `
+        <div class="act-wrapper" data-tags="${tagsAttr}" data-search="${(day.dayLabel + ' ' + act.title + ' ' + act.brief + ' ' + act.nav.addr + ' ' + (act.nav.voucher || '') + ' ' + JSON.stringify(act.shoppingSpots || '')).toLowerCase()}">
+          <div class="act-card ${isDone ? 'completed collapsed' : ''}" id="card_${act.id}">
+            <div class="act-top-bar" onclick="toggleCardCollapse('${act.id}', event)">
+              <input type="checkbox" class="done-checkbox" ${isDone ? 'checked' : ''} onclick="toggleComplete('${act.id}', event)" title="勾選已完成並收折">
+              <div class="act-summary">
+                <div class="act-meta-row">
+                  <span class="time-pill normal-time">🕒 ${act.time}</span>
+                  <span class="time-pill elder-time">🕒 ${act.elderTime}</span>
+                  ${badgesHtml}
+                </div>
+                <h4 class="act-title">${act.title}</h4>
+                <p class="act-brief">${act.brief}</p>
+              </div>
+              <div class="collapse-arrow" id="arrow_${act.id}">${isDone ? '展開 ▼' : '收起 ▲'}</div>
+            </div>
+
+            <div class="act-body">
+              <div class="food-spot-grid">
+                ${act.elderFood ? `<div class="food-box">${act.elderFood}</div>` : ''}
+                ${act.elderSpotInfo ? `<div class="spot-detail-box">${act.elderSpotInfo}</div>` : ''}
+              </div>
+              <div class="elder-comfort-box">${act.comfortNote}</div>
+              ${choiceHtml}
+              ${shopHtml}
+
+              <!-- 導航與憑證折疊欄 -->
+              <details class="tech-drawer tech-only">
+                <summary><span>📍 車機導航（MapCode・電話・日文地址・憑證）</span><span>▼</span></summary>
+                <div class="drawer-content">
+                  <div class="info-line"><b>日文名稱：</b>${act.nav.name}</div>
+                  <div class="info-line"><b>日文地址：</b>${act.nav.addr}</div>
+                  <div class="info-line"><b>導航電話：</b><code>${act.nav.tel}</code> ｜ <b>MapCode：</b><code>${act.nav.mapcode}</code></div>
+                  <div class="info-line" style="color:var(--primary);"><b>憑證／備註：</b>${act.nav.voucher}</div>
+                  <div class="action-btn-row">
+                    <button class="act-link-btn copy" onclick="copyText('${act.nav.mapcode}')">📋 複製 MapCode</button>
+                    <button class="act-link-btn copy" onclick="copyText('${act.nav.tel}')">📞 複製電話</button>
+                    <a class="act-link-btn map" target="_blank" href="${mapUrl}">🗺️ Google Maps 導航</a>
+                  </div>
+                </div>
+              </details>
+
+              <!-- 停車場收費折疊欄 -->
+              <details class="tech-drawer tech-only">
+                <summary><span>🅿️ 附近停車場（首選／次選・收費詳情）</span><span>▼</span></summary>
+                <div class="drawer-content" style="white-space:pre-line;">${act.parking}</div>
+              </details>
+            </div>
+          </div>
+          ${driveNextHtml}
+        </div>
+      `;
+    });
+
+    dayDiv.innerHTML = `
+      <div class="day-header-card">
+        <div class="day-title-row">
+          <div>
+            <span class="day-badge">${day.dayLabel}</span>
+            <h3 class="day-main-title">${day.routeTitle}</h3>
+          </div>
+          <button class="speak-day-btn" onclick="speakDaySummary(${dIdx})">🔊 廣東話讀俾我聽</button>
+        </div>
+        <div class="day-elder-overview">
+          📋 <b>全日行程與三餐一覽：</b>${day.elderSummary}
+        </div>
+        ${['day3', 'day4', 'day5'].includes(day.dayId) ? `
+    <div style="margin-top:8px; padding:9px 11px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+      <span style="font-size:0.84rem; font-weight:900; color:#1e3a8a;">❄️ 雪道即時路況與天氣捷徑：</span>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <a class="act-link-btn map" target="_blank" href="https://www.jartic.or.jp/">🚦 JARTIC 日本道路交通情報（封路/雪胎管制）</a>
+        <a class="act-link-btn map" target="_blank" href="https://weather.yahoo.co.jp/weather/jp/20/4820/20321.html">🌨️ 輕井澤天氣預報</a>
+        <a class="act-link-btn map" target="_blank" href="https://weather.yahoo.co.jp/weather/jp/15/5420/15461.html">🌨️ 越後湯澤天氣預報</a>
+      </div>
+    </div>` : ''}
+        <div class="hotel-strip">
+          <div style="flex:1; min-width:220px;">
+            <div>🏨 <b>今晚住宿：</b>${day.hotelName}</div>
+            <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:6px; font-size:0.82rem;">
+              <span style="background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:6px; font-weight:800;">🔑 Check-in：${day.checkIn}</span>
+              <span style="background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:6px; font-weight:800;">🧳 Check-out：${day.checkOut}</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${['day1', 'day2', 'day5', 'day6', 'day7'].includes(day.dayId) ? `<button class="t-btn start" onclick="openBigJpModal(0)">🅿️ 滿車問附近上限車位日文卡</button>` : ''}
+            ${day.hotelTel ? `<button class="t-btn" onclick="showHotelCard('${day.hotelName}', '${day.hotelAddr}', '${day.hotelTel}', '${day.checkIn}', '${day.checkOut}')">🆘 酒店地址大字卡</button>` : ''}
+          </div>
+        </div>
+      </div>
+      ${actsHtml}
+    `;
+    container.appendChild(dayDiv);
+  });
+
+  updateNextUpBanner();
+}
+
+// ================= 渲染逛街・一番賞・Donki 總覽 =================
+function renderShoppingGuide() {
+  const container = document.getElementById('shoppingGuideContainer');
+  let html = '';
+  itineraryData.forEach(day => {
+    const spots = [];
+    day.activities.forEach(act => {
+      if (act.shoppingSpots) {
+        act.shoppingSpots.forEach(s => spots.push({ ...s, time: act.time, place: act.title, mapcode: act.nav.mapcode, addr: act.nav.addr }));
+      }
+    });
+    if (spots.length > 0) {
+      html += `<div class="voucher-card"><div class="day-badge">${day.dayLabel}</div><h3 style="margin:4px 0 10px 0; font-size:1.05rem;">${day.routeTitle}</h3>`;
+      spots.forEach(s => {
+        const bClass = s.type === 'ichiban' ? 'b-ichiban' : s.type === 'donki' ? 'b-donki' : s.type === 'stationery' ? 'b-stationery' : 'b-toy';
+        html += `
+          <div style="padding:8px 0; border-bottom:1px solid var(--border);">
+            <div style="margin-bottom:4px;"><span class="spot-badge ${bClass}">${s.badge}</span> <b>🕒 ${s.time}</b></div>
+            <div style="font-size:0.9rem; margin-bottom:6px;">${s.text}</div>
+            <div class="action-btn-row">
+              <button class="act-link-btn copy" onclick="copyText('${s.mapcode}')">📋 複製區域 MapCode (${s.mapcode})</button>
+              <a class="act-link-btn map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.addr)}">🗺️ 開啟地圖</a>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    }
+  });
+  container.innerHTML = html;
+}
+
+// ================= 渲染日文溝通卡 =================
+function renderJpCards() {
+  const container = document.getElementById('jpCardsContainer');
+  let html = '';
+  jpPhrases.forEach((p, idx) => {
+    let replyHtml = '';
+    if (p.staffReply) {
+      replyHtml = `
+        <div style="font-size:0.82rem; font-weight:800; color:var(--text-sub); margin-top:8px;">👇 請酒店職員直接指給你看（店員指認區）：</div>
+        <div class="staff-reply-grid">
+          <div class="reply-box yes">
+            <div style="font-size:1.1rem; font-weight:900; color:#15803d;">⭕ 自由進出</div>
+            <div style="font-size:0.85rem; font-weight:800;">滞在中の出し入れ自由</div>
+            <div style="font-size:0.76rem; color:#166534;">入住期間可免費多次出入</div>
+          </div>
+          <div class="reply-box no">
+            <div style="font-size:1.1rem; font-weight:900; color:#b91c1c;">❌ 逐次收費</div>
+            <div style="font-size:0.85rem; font-weight:800;">出庫ごとに精算が必要</div>
+            <div style="font-size:0.76rem; color:#991b1b;">每次出庫需重新結算收費</div>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div class="jp-card ${p.highlight ? 'highlight' : ''}">
+        <div class="jp-cat">${p.cat}</div>
+        <div class="jp-zh">${p.zh}</div>
+        <div class="jp-text">${p.jp}</div>
+        <div class="jp-kana">讀音：${p.kana}</div>
+        <div class="action-btn-row">
+          <button class="act-link-btn map" onclick="speakJapanese(${idx})">🔊 播放日文語音</button>
+          <button class="act-link-btn" onclick="openBigJpModal(${idx})">🔍 全螢幕放大給店員看</button>
+        </div>
+        ${replyHtml}
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+// ================= 渲染四間酒店列表 =================
+function renderHotels() {
+  const hotels = [
+    {
+      dates: '12/21 – 12/23（2晚）',
+      checkIn: '15:00 起',
+      checkOut: '11:00 前',
+      name: 'Tokyu Stay 日本橋（東急ステイ日本橋）',
+      addr: '〒103-0023 東京都中央区日本橋本町4-7-9',
+      tel: '03-3231-0109',
+      mapcode: '737 229*23',
+      booking: 'Agoda 1784723584｜雙人房 A 禁煙',
+      parkRule: '⚠️ 無專用停車場：停周邊投幣車位（24h 上限約 ¥1,800–¥2,400）或八重洲地下停車場。'
+    },
+    {
+      dates: '12/23 – 12/24（1晚）',
+      checkIn: '15:00 起（最晚 19:30 前）',
+      checkOut: '11:00 前',
+      name: '輕井澤王子大飯店西館（軽井沢プリンスホテル ウエスト）',
+      addr: '〒389-0193 長野県北佐久郡軽井沢町軽井沢1016-87',
+      tel: '0267-42-1111',
+      mapcode: '292 647 410*44',
+      booking: '官網直訂 43795SH299257｜已包中餐廳「桃李」晚早餐',
+      parkRule: '🅿️ 住客專用平面停車場 ¥1,000／晚（退房日可停至下午）。'
+    },
+    {
+      dates: '12/24 – 12/25（1晚）',
+      checkIn: '15:00 起（晚餐 18:00/19:30）',
+      checkOut: '10:00 前',
+      name: '利夫馬克斯度假村越後湯澤（リブマックスリゾート越後湯沢）',
+      addr: '〒949-6101 新潟県南魚沼郡湯沢町湯沢330',
+      tel: '025-784-2610',
+      mapcode: '190 220 741*07',
+      booking: 'Agoda 1779387600｜套房 Suite（一泊二食和牛晚餐＋早餐＋免費迷你吧）',
+      parkRule: '🅿️ 住客專用平面停車場完全免費（¥0），記得豎起雨刷防結冰！'
+    },
+    {
+      dates: '12/25 – 12/28（3晚）',
+      checkIn: '15:00 起',
+      checkOut: '10:00 前',
+      name: 'APA酒店及度假村〈西新宿五丁目駅前タワー〉',
+      addr: '〒151-0071 東京都渋谷区本町3-14-1',
+      tel: '03-5304-7011',
+      mapcode: '736 135*41',
+      booking: 'Agoda 1784729802 (Ref: 2610112214980262171)｜禁煙雙床',
+      parkRule: '⚠️ 飯店翻板式車位 ¥3,000／晚（15:00–翌11:00，中途出庫需重計！）；周邊投幣車位 24h 上限 ¥1,800–¥2,500（夜間上限僅 ¥500–¥600）。'
+    }
+  ];
+
+  const container = document.getElementById('hotelsListContainer');
+  container.innerHTML = hotels.map(h => `
+    <div style="padding:12px 0; border-bottom:1px solid var(--border);">
+      <span class="day-badge">${h.dates}</span>
+      <div style="font-weight:900; font-size:1.02rem; margin:4px 0;">${h.name}</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0;">
+        <span style="background:#dbeafe; color:#1e40af; padding:3px 9px; border-radius:6px; font-size:0.84rem; font-weight:900;">🔑 Check-in：${h.checkIn}</span>
+        <span style="background:#fef3c7; color:#92400e; padding:3px 9px; border-radius:6px; font-size:0.84rem; font-weight:900;">🧳 Check-out：${h.checkOut}</span>
+      </div>
+      <div style="font-size:0.86rem; color:var(--text-sub);">${h.addr}</div>
+      <div style="font-size:0.86rem;">電話：<code>${h.tel}</code> ｜ MapCode：<code>${h.mapcode}</code></div>
+      <div style="font-size:0.86rem; color:var(--primary); margin-top:2px;">${h.booking}</div>
+      <div style="font-size:0.85rem; color:var(--gold); margin-top:2px;">${h.parkRule}</div>
+      <div class="action-btn-row">
+        <button class="act-link-btn copy" onclick="copyText('${h.mapcode}')">📋 複製 MapCode</button>
+        <button class="act-link-btn" onclick="showHotelCard('${h.name}', '${h.addr}', '${h.tel}', '${h.checkIn}', '${h.checkOut}')">🔍 放大給店員/的士看</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ================= 互動功能實作 =================
+
+function toggleComplete(actId, e) {
+  e.stopPropagation();
+  const card = document.getElementById('card_' + actId);
+  const arrow = document.getElementById('arrow_' + actId);
+  const idx = completedIds.indexOf(actId);
+
+  if (idx === -1) {
+    completedIds.push(actId);
+    card.classList.add('completed', 'collapsed');
+    arrow.textContent = '展開 ▼';
+    showToast('✅ 已完成並自動收起');
+  } else {
+    completedIds.splice(idx, 1);
+    card.classList.remove('completed', 'collapsed');
+    arrow.textContent = '收起 ▲';
+    showToast('↩️ 已恢復為未完成');
+  }
+  saveCompleted();
+  updateNextUpBanner();
+}
+
+function toggleCardCollapse(actId, e) {
+  if (e.target.tagName === 'INPUT') return;
+  const card = document.getElementById('card_' + actId);
+  const arrow = document.getElementById('arrow_' + actId);
+  card.classList.toggle('collapsed');
+  arrow.textContent = card.classList.contains('collapsed') ? '展開 ▼' : '收起 ▲';
+}
+
+function resetAllProgress() {
+  if (!confirm('確定要重設所有活動的「已完成」勾選及「行程選項」狀態嗎？')) return;
+  completedIds = [];
+  selectedChoices = {};
+  saveCompleted();
+  localStorage.removeItem('jp2026_selectedChoices');
+  renderItinerary();
+  showToast('🔄 已重設全部進度與選項');
+}
+
+function updateNextUpBanner() {
+  let total = 0;
+  let nextAct = null;
+  let nextDay = null;
+
+  itineraryData.forEach(day => {
+    day.activities.forEach(act => {
+      total++;
+      if (!nextAct && !completedIds.includes(act.id)) {
+        nextAct = act;
+        nextDay = day;
+      }
+    });
+  });
+
+  document.getElementById('progressCounter').textContent = `已完成：${completedIds.length} / ${total}`;
+
+  const titleEl = document.getElementById('nextUpTitle');
+  const driveEl = document.getElementById('nextUpDrive');
+  const actionsEl = document.getElementById('nextUpActions');
+
+  if (!nextAct) {
+    titleEl.textContent = '🎉 恭喜！8 日全部行程已圓滿完成！';
+    driveEl.style.display = 'none';
+    actionsEl.innerHTML = '';
+    return;
+  }
+
+  titleEl.textContent = `${nextDay.dayLabel.split('｜')[0]}・🕒 ${nextAct.time}｜${nextAct.title}`;
+  if (nextAct.driveToNext) {
+    driveEl.style.display = 'block';
+    driveEl.textContent = '完成後車程：' + nextAct.driveToNext;
+  } else {
+    driveEl.style.display = 'none';
+  }
+
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nextAct.nav.name + ' ' + nextAct.nav.addr)}`;
+  actionsEl.innerHTML = `
+    <button class="mini-pill-btn" onclick="scrollToCard('${nextAct.id}')">⬇️ 跳去該卡片</button>
+    <button class="mini-pill-btn" onclick="copyText('${nextAct.nav.mapcode}')">📋 MapCode: ${nextAct.nav.mapcode}</button>
+    <a class="mini-pill-btn" target="_blank" href="${mapUrl}">🗺️ 開啟地圖</a>
+  `;
+}
+
+function scrollToCard(actId) {
+  switchTab('itinerary', document.getElementById('tabBtn_itinerary'));
+  const dayId = 'day' + actId.charAt(1);
+  selectDayFromTop(dayId, document.getElementById('dp_' + dayId));
+  setTimeout(() => {
+    const el = document.getElementById('card_' + actId);
+    if (el) {
+      el.classList.remove('collapsed');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, 50);
+}
+
+function selectChoice(actId, choice) {
+  if (choice === 'both') {
+    delete selectedChoices[actId];
+    showToast('🔄 已重新顯示 1️⃣ 選項 1 及 2️⃣ 選項 2');
+  } else {
+    selectedChoices[actId] = choice;
+    showToast(choice === 'A' ? '✅ 已選定 1️⃣ 選項 1（已隱藏選項 2）' : '✅ 已選定 2️⃣ 選項 2（已隱藏選項 1）');
+  }
+  localStorage.setItem('jp2026_selectedChoices', JSON.stringify(selectedChoices));
+  renderItinerary();
+  filterCards();
+}
+
+function setMode(mode) {
+  const btnN = document.getElementById('btnNormal');
+  const btnE = document.getElementById('btnElder');
+  if (mode === 'elder') {
+    document.body.classList.add('elder-mode');
+    btnE.classList.add('active');
+    btnN.classList.remove('active');
+    if (savedFontSize < 20) setFontSize(20, null);
+    showToast('👴 已切換至長輩關愛版（自動放大字體＋隱藏複雜代碼）');
+  } else {
+    document.body.classList.remove('elder-mode');
+    btnN.classList.add('active');
+    btnE.classList.remove('active');
+    showToast('🚗 已切換至完整自駕版');
+  }
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  document.querySelectorAll('.nav-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function selectDayFromTop(dayId, btn) {
+  switchTab('itinerary', document.getElementById('tabBtn_itinerary'));
+  currentDayView = dayId;
+  document.querySelectorAll('#topDaySelector .day-pill').forEach(p => p.classList.remove('active'));
+  if (btn) {
+    btn.classList.add('active');
+  } else {
+    const target = document.getElementById('dp_' + dayId);
+    if (target) target.classList.add('active');
+  }
+  renderItinerary();
+  if (dayId !== 'all') filterCards();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToDay(dayId, btn) {
+  selectDayFromTop(dayId, btn);
+}
+
+function setTagFilter(tag, btn) {
+  currentTagFilter = tag;
+  document.querySelectorAll('.filter-chips .chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  filterCards();
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  filterCards();
+}
+
+function filterCards() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if ((q || currentTagFilter !== 'all') && currentDayView === 'all') {
+    // 若在「8日總覽」時輸入搜尋或點選標籤篩選，自動切換至全部展開篩選結果
+    const container = document.getElementById('itineraryContainer');
+    container.innerHTML = '';
+    itineraryData.forEach(day => {
+      day.activities.forEach(act => {
+        const tags = (act.tags || []).join(',');
+        const text = (day.dayLabel + ' ' + act.title + ' ' + act.brief + ' ' + act.nav.addr + ' ' + (act.nav.voucher || '') + ' ' + JSON.stringify(act.shoppingSpots || '')).toLowerCase();
+        const matchTag = (currentTagFilter === 'all') || tags.includes(currentTagFilter);
+        const matchText = (!q) || text.includes(q);
+        if (matchTag && matchText) {
+          const item = document.createElement('div');
+          item.className = 'voucher-card';
+          item.style.marginBottom = '8px';
+          item.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div>
+                <span class="day-badge">${day.dayLabel}</span> <b>🕒 ${act.time}</b>
+                <div style="font-weight:900; font-size:1rem; margin-top:3px;">${act.title}</div>
+                <div style="font-size:0.86rem; color:var(--text-sub);">${act.brief}</div>
+              </div>
+              <button class="t-btn start" onclick="scrollToCard('${act.id}')">前往 ➔</button>
+            </div>
+          `;
+          container.appendChild(item);
+        }
+      });
+    });
+    return;
+  } else if (!q && currentTagFilter === 'all' && currentDayView === 'all') {
+    renderItinerary();
+    return;
+  }
+
+  document.querySelectorAll('.act-wrapper').forEach(wrap => {
+    const tags = wrap.getAttribute('data-tags') || '';
+    const text = wrap.getAttribute('data-search') || '';
+    const matchTag = (currentTagFilter === 'all') || tags.includes(currentTagFilter);
+    const matchText = (!q) || text.includes(q);
+    wrap.style.display = (matchTag && matchText) ? 'block' : 'none';
+  });
+}
+
+function startParkingTimer(minutes) {
+  timerEndTimestamp = Date.now() + minutes * 60 * 1000;
+  localStorage.setItem('jp2026_timerEnd', timerEndTimestamp.toString());
+  runTimerLoop();
+  showToast(`⏱️ 已啟動 ${minutes / 60} 小時泊車倒數提醒`);
+}
+
+function setCustomTimer() {
+  const mins = prompt('請輸入免費泊車分鐘數（例如 90 代表 1.5 小時）：', '90');
+  if (mins && !isNaN(mins) && parseInt(mins) > 0) {
+    startParkingTimer(parseInt(mins));
+  }
+}
+
+function stopParkingTimer() {
+  timerEndTimestamp = 0;
+  localStorage.removeItem('jp2026_timerEnd');
+  if (timerInterval) clearInterval(timerInterval);
+  const el = document.getElementById('timerDisplay');
+  el.textContent = '⏱️ 泊車計時：未啟動';
+  el.classList.remove('urgent');
+}
+
+function runTimerLoop() {
+  if (timerInterval) clearInterval(timerInterval);
+  const update = () => {
+    const el = document.getElementById('timerDisplay');
+    if (!timerEndTimestamp) return;
+    const diff = timerEndTimestamp - Date.now();
+    if (diff <= 0) {
+      el.textContent = '🚨 泊車免費時段已到期！請即前往取車！';
+      el.classList.add('urgent');
+      clearInterval(timerInterval);
+      return;
+    }
+    const hrs = Math.floor(diff / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    const endTimeStr = new Date(timerEndTimestamp).toTimeString().slice(0, 5);
+    el.textContent = `⏱️ 剩餘 ${hrs}時${mins}分${secs}秒（截止 ${endTimeStr}）`;
+    if (diff <= 15 * 60 * 1000) {
+      el.classList.add('urgent');
+    } else {
+      el.classList.remove('urgent');
+    }
+  };
+  update();
+  timerInterval = setInterval(update, 1000);
+}
+
+function speakDaySummary(dayIdx) {
+  if (!('speechSynthesis' in window)) {
+    alert('此瀏覽器暫不支援語音朗讀功能');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const day = itineraryData[dayIdx];
+  const remaining = day.activities.filter(a => !completedIds.includes(a.id));
+  let script = `${day.dayLabel}。${day.elderSummary} `;
+  if (remaining.length > 0) {
+    script += '接下來未去嘅活動有：';
+    remaining.forEach(a => {
+      script += `${a.elderTime}，${a.title}。`;
+    });
+  } else {
+    script += '今日所有行程已經全部完成啦！';
+  }
+  const utter = new SpeechSynthesisUtterance(script);
+  utter.lang = 'zh-HK';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+  showToast('🔊 正在用廣東話讀出行程...');
+}
+
+function speakJapanese(idx) {
+  if (!('speechSynthesis' in window)) {
+    alert('此瀏覽器暫不支援語音朗讀功能');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(jpPhrases[idx].jp);
+  utter.lang = 'ja-JP';
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+  showToast('🔊 正在播放日文語音...');
+}
+
+function openBigJpModal(idx) {
+  const p = jpPhrases[idx];
+  document.getElementById('modalBody').innerHTML = `
+    <div style="font-size:0.85rem; font-weight:800; color:var(--primary);">${p.cat}</div>
+    <div style="font-size:0.95rem; font-weight:700; margin-top:4px;">${p.zh}</div>
+    <div class="big-jp-display">${p.jp}</div>
+    <button class="speak-day-btn" style="width:100%; justify-content:center; padding:12px;" onclick="speakJapanese(${idx})">🔊 播放日文語音給店員聽</button>
+  `;
+  document.getElementById('universalModal').classList.add('open');
+}
+
+function showHotelCard(name, addr, tel, checkIn, checkOut) {
+  const timeInfo = (checkIn || checkOut) ? `<div style="margin-top:8px; font-size:0.9rem; font-weight:800; color:#1e3a8a;">🔑 Check-in：${checkIn || '15:00 起'} ｜ 🧳 Check-out：${checkOut || '10:00/11:00 前'}</div>` : '';
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#dc2626; color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; text-align:center;">🆘 住宿酒店地址卡片（請出示給店員或司機）</div>
+    <div class="big-jp-display">
+      このホテルまで行きたいです。<br><br>
+      <b>${name}</b><br>
+      ${addr}<br>
+      TEL: ${tel}
+    </div>
+    ${timeInfo}
+    <div style="font-size:0.9rem; font-weight:800; margin-top:6px;">📞 家人聯絡電話：+852 9841 8416（L**** Y** L***）</div>
+  `;
+  document.getElementById('universalModal').classList.add('open');
+}
+
+function openEmergencyModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <div style="background:#dc2626; color:#fff; padding:10px 14px; border-radius:12px; font-weight:900; font-size:1.1rem; text-align:center;">🆘 緊急聯絡與四間住宿酒店卡片</div>
+    <div style="margin-top:12px; padding:12px; background:#fef2f2; border:2px solid #fca5a5; border-radius:12px;">
+      <div style="font-size:0.9rem; font-weight:800; color:#991b1b;">家人緊急聯絡電話（香港漫遊 / WhatsApp）：</div>
+      <div style="font-size:1.45rem; font-weight:900; color:#000; margin:4px 0;">+852 9841 8416</div>
+      <div style="font-size:0.85rem;">預訂人：L**** Y** L***</div>
+    </div>
+    <div class="big-jp-display" style="font-size:1.05rem;">
+      すみません、道に迷いました。家族に電話をかけてもらえますか？<br>
+      <span style="font-size:0.82rem; color:#475569;">（唔好意思，我迷路了，可以幫我打電話給家人嗎？）</span>
+    </div>
+    <div style="font-size:0.9rem; font-weight:800; margin-bottom:6px;">🏨 各晚入住酒店（點擊放大單間酒店）：</div>
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <button class="t-btn" style="text-align:left; padding:10px;" onclick="showHotelCard('東急ステイ日本橋', '〒103-0023 東京都中央区日本橋本町4-7-9', '03-3231-0109', '15:00 起', '12/23 11:00 前')"><b>12/21–23：</b>Tokyu Stay 日本橋（In 15:00 / Out 11:00）</button>
+      <button class="t-btn" style="text-align:left; padding:10px;" onclick="showHotelCard('軽井沢プリンスホテル ウエスト', '〒389-0193 長野県北佐久郡軽井沢町軽井沢1016-87', '0267-42-1111', '15:00 起', '12/24 11:00 前')"><b>12/23–24：</b>輕井澤王子大飯店西館（In 15:00 / Out 11:00）</button>
+      <button class="t-btn" style="text-align:left; padding:10px;" onclick="showHotelCard('リブマックスリゾート越後湯沢', '〒949-6101 新潟県南魚沼郡湯沢町湯沢330', '025-784-2610', '15:00 起', '12/25 10:00 前')"><b>12/24–25：</b>利夫馬克斯越後湯澤（In 15:00 / Out 10:00）</button>
+      <button class="t-btn" style="text-align:left; padding:10px;" onclick="showHotelCard('アパホテル＆リゾート〈西新宿五丁目駅タワー〉', '〒151-0071 東京都渋谷区本町3-14-1', '03-5304-7011', '15:00 起', '12/28 10:00 前')"><b>12/25–28：</b>APA 西新宿五丁目站前塔樓（In 15:00 / Out 10:00）</button>
+    </div>
+  `;
+  document.getElementById('universalModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('universalModal').classList.remove('open');
+}
+function closeModalOnBg(e) {
+  if (e.target.id === 'universalModal') closeModal();
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast(`📋 已複製：${txt}`);
+  }).catch(() => {
+    showToast(`複製內容：${txt}`);
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// 初始化
+setFontSize(savedFontSize, null);
+renderItinerary();
+renderShoppingGuide();
+renderJpCards();
+renderHotels();
+if (timerEndTimestamp > 0) runTimerLoop();
+</script>
+</body>
+</html>
